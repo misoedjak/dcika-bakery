@@ -278,11 +278,11 @@
               </div>
               <div class="product-footer">
                 <div class="product-price-wrap">
-                  <span class="product-price-label">Ukuran ${activeVariant.label}</span>
+                  <span class="product-price-label">${i18n.t("catalog.sizePrefix")} ${activeVariant.label}</span>
                   <span class="product-price">${formatIDR(getRegionalPrice(activeVariant.price))}</span>
                 </div>
                 <button type="button" class="btn btn-dark btn-sm" data-add-cart="${product.id}">
-                  + Keranjang
+                  ${i18n.t("catalog.addCart")}
                 </button>
               </div>
             </div>
@@ -314,7 +314,7 @@
       if (isMobileCompact) {
         moreWrap.innerHTML = `
           <button type="button" class="btn btn-outline btn-sm" id="toggleAllCatalogBtn">
-            ${state.showAllMobile ? "Tampilkan Lebih Ringkas" : `Lihat Semua Menu (${filtered.length})`}
+            ${state.showAllMobile ? i18n.t("catalog.showLess") : `${i18n.t("catalog.showAll")} (${filtered.length})`}
           </button>
         `;
         const toggleBtn = document.getElementById("toggleAllCatalogBtn");
@@ -545,7 +545,7 @@
       if (hasMore) {
         moreWrap.innerHTML = `
           <button type="button" class="btn btn-outline btn-sm" id="toggleAllOutletsBtn">
-            ${state.showAllOutlets ? "Tampilkan Lebih Ringkas" : `Lihat Semua Outlet (${items.length})`}
+            ${state.showAllOutlets ? i18n.t("catalog.showLess") : `${i18n.t("outlet.showAll")} (${items.length})`}
           </button>
         `;
         const toggleBtn = document.getElementById("toggleAllOutletsBtn");
@@ -723,6 +723,49 @@
     });
   }
 
+  const i18n = window.DCIKA_I18N || { t: (k) => k, getLang: () => "id", setLang: () => {}, applyDOM: () => {} };
+
+  function renderCategoryFilters() {
+    const filterWrap = document.getElementById("categoryFilters");
+    if (!filterWrap) return;
+    filterWrap.innerHTML = data.categories
+      .map(
+        (cat) => `
+        <button type="button" class="filter-pill ${cat.id === state.activeCategory ? "is-active" : ""}" role="tab" aria-selected="${cat.id === state.activeCategory}" data-cat="${cat.id}">
+          ${i18n.t("cat." + cat.id)}
+        </button>
+      `
+      )
+      .join("");
+  }
+
+  function initLanguageSwitcher() {
+    document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        i18n.setLang(btn.dataset.langBtn);
+      });
+    });
+
+    window.addEventListener("dcika:langchange", () => {
+      renderCategoryFilters();
+      renderCatalog();
+      renderOutlets();
+      renderCart();
+      const priceNote = document.getElementById("priceRegionNote");
+      if (priceNote) {
+        priceNote.textContent = i18n.t(
+          state.priceRegion === "sulawesi" ? "catalog.noteSul" : "catalog.noteJabo"
+        );
+      }
+      const leadEl = document.getElementById("studioEstimateLead");
+      if (leadEl) {
+        leadEl.textContent = `${i18n.t("studio.leadPrefix")} ${state.studioStyle.lead}`;
+      }
+    });
+
+    i18n.applyDOM();
+  }
+
   // Collapse portion guide by default on mobile so Custom Cake stays super clean
   const portionDisclosure = document.querySelector(".portion-disclosure");
   if (portionDisclosure && window.innerWidth <= 760) {
@@ -730,6 +773,7 @@
   }
 
   // Boot
+  initLanguageSwitcher();
   initHeroVideo();
   initCatalog();
   initStudioEstimator();
