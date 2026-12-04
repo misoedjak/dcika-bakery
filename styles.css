@@ -425,8 +425,9 @@ img {
 .video-hero {
   position: relative;
   width: 100%;
-  min-height: calc(100vh - 72px);
-  max-height: 820px;
+  height: calc(100vh - 72px);
+  min-height: 540px;
+  max-height: 760px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -470,7 +471,7 @@ img {
 .video-hero-title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.5rem, 5vw, 4.3rem);
+  font-size: clamp(2.6rem, 4.2vw, 3.85rem);
   line-height: 1.08;
   letter-spacing: -0.025em;
   color: #FFFFFF;
@@ -478,10 +479,11 @@ img {
 }
 
 .video-hero-lead {
-  font-size: clamp(1rem, 1.3vw, 1.15rem);
-  color: rgba(255, 255, 255, 0.9);
-  max-width: 56ch;
-  line-height: 1.6;
+  font-size: clamp(0.98rem, 1.15vw, 1.08rem);
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 58ch;
+  text-wrap: balance;
+  line-height: 1.58;
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
 }
 
