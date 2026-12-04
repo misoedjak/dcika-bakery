@@ -1,0 +1,547 @@
+/* ==========================================================================
+   D'Cika Cakes & Bakery — Interactive Application Logic
+   ========================================================================== */
+
+(function () {
+  const data = window.DCIKA_DATA;
+  if (!data) return;
+
+  // Sync admin edits from localStorage (if any)
+  function applyAdminOverrides() {
+    try {
+      const savedProducts = localStorage.getItem("dcika_custom_products_v1");
+      if (savedProducts) {
+        const parsed = JSON.parse(savedProducts);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          data.products = parsed;
+        }
+      }
+      const savedSettings = localStorage.getItem("dcika_custom_settings_v1");
+      if (savedSettings) {
+        const s = JSON.parse(savedSettings);
+        if (s.whatsappOrder) data.brand.whatsappOrder = s.whatsappOrder;
+        if (s.whatsappDisplay) data.brand.whatsappDisplay = s.whatsappDisplay;
+        if (s.heroTitle) {
+          const titleEl = document.querySelector(".video-hero-title");
+          if (titleEl) titleEl.textContent = s.heroTitle;
+        }
+        if (s.heroLead) {
+          const leadEl = document.querySelector(".video-hero-lead");
+          if (leadEl) leadEl.textContent = s.heroLead;
+        }
+      }
+    } catch (_) {}
+  }
+
+  applyAdminOverrides();
+
+  window.addEventListener("storage", (e) => {
+    if (e.key === "dcika_custom_products_v1" || e.key === "dcika_custom_settings_v1") {
+      applyAdminOverrides();
+      data.products.forEach((p) => {
+        if (state.selectedVariants[p.id] === undefined) state.selectedVariants[p.id] = 0;
+      });
+      renderCatalog();
+    }
+  });
+
+  const state = {
+    activeHeroIndex: 0,
+    activeCategory: "all",
+    searchQuery: "",
+    activeRegion: "all",
+    selectedVariants: {},
+    cart: [],
+    studioStyle: {
+      label: "Photo Cake (20–24 cm)",
+      min: 200000,
+      max: 330000,
+      lead: "Same Day / H-1"
+    }
+  };
+
+  // Initialize default variant selection per product
+  data.products.forEach((p) => {
+    state.selectedVariants[p.id] = 0;
+  });
+
+  // Currency formatter
+  const formatIDR = (amount) =>
+    "Rp " + Number(amount).toLocaleString("id-ID");
+
+  // Toast helper
+  let toastTimer = null;
+  function showToast(message) {
+    const toast = document.getElementById("toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove("is-visible");
+    }, 2600);
+  }
+
+  /* ------------------------------------------------------------------------
+     1. Full-Bleed Cinematic Video Hero Controls
+     ------------------------------------------------------------------------ */
+  function initHeroVideo() {
+    const video = document.getElementById("heroVideo");
+    const playPauseBtn = document.getElementById("heroPlayPauseBtn");
+    const muteBtn = document.getElementById("heroMuteBtn");
+    const iconPause = document.getElementById("iconPause");
+    const iconPlay = document.getElementById("iconPlay");
+    const iconMuted = document.getElementById("iconMuted");
+    const iconUnmuted = document.getElementById("iconUnmuted");
+    const progressFill = document.getElementById("heroVideoProgress");
+
+    if (!video) return;
+
+    function syncPlayState() {
+      const paused = video.paused;
+      if (iconPause) iconPause.style.display = paused ? "none" : "block";
+      if (iconPlay) iconPlay.style.display = paused ? "block" : "none";
+    }
+
+    function syncMuteState() {
+      const muted = video.muted;
+      if (iconMuted) iconMuted.style.display = muted ? "block" : "none";
+      if (iconUnmuted) iconUnmuted.style.display = muted ? "none" : "block";
+    }
+
+    if (playPauseBtn) {
+      playPauseBtn.addEventListener("click", () => {
+        if (video.paused) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+        syncPlayState();
+      });
+    }
+
+    if (muteBtn) {
+      muteBtn.addEventListener("click", () => {
+        video.muted = !video.muted;
+        syncMuteState();
+      });
+    }
+
+    video.addEventListener("timeupdate", () => {
+      if (progressFill && video.duration) {
+        const pct = Math.min(100, (video.currentTime / video.duration) * 100);
+        progressFill.style.width = pct + "%";
+      }
+    });
+
+    video.addEventListener("play", syncPlayState);
+    video.addEventListener("pause", syncPlayState);
+    syncPlayState();
+    syncMuteState();
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Interactive Katalog & Live Size/Price Selector
+     ------------------------------------------------------------------------ */
+  function initCatalog() {
+    const filterWrap = document.getElementById("categoryFilters");
+    const searchInput = document.getElementById("catalogSearchInput");
+
+    filterWrap.innerHTML = data.categories
+      .map(
+        (cat) => `
+        <button type="button" class="filter-pill ${cat.id === state.activeCategory ? "is-active" : ""}" role="tab" aria-selected="${cat.id === state.activeCategory}" data-cat="${cat.id}">
+          ${cat.label}
+        </button>
+      `
+      )
+      .join("");
+
+    filterWrap.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      state.activeCategory = btn.dataset.cat;
+      filterWrap.querySelectorAll("[data-cat]").forEach((el) => {
+        const active = el.dataset.cat === state.activeCategory;
+        el.classList.toggle("is-active", active);
+        el.setAttribute("aria-selected", String(active));
+      });
+      renderCatalog();
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      state.searchQuery = e.target.value.trim().toLowerCase();
+      renderCatalog();
+    });
+
+    renderCatalog();
+  }
+
+  function renderCatalog() {
+    const grid = document.getElementById("catalogGrid");
+    const filtered = data.products.filter((p) => {
+      const matchesCat =
+        state.activeCategory === "all" || p.category === state.activeCategory;
+      const matchesQuery =
+        !state.searchQuery ||
+        p.name.toLowerCase().includes(state.searchQuery) ||
+        p.desc.toLowerCase().includes(state.searchQuery);
+      return matchesCat && matchesQuery;
+    });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div class="catalog-empty">
+          <p style="font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; margin-bottom: 6px;">Menu tidak ditemukan</p>
+          <p style="color: var(--ink-secondary); font-size: 0.92rem;">Coba kata kunci lain seperti "London Cake", "Blueberry", atau "Hampers".</p>
+        </div>
+      `;
+      return;
+    }
+
+    grid.innerHTML = filtered
+      .map((product) => {
+        const selectedIdx = state.selectedVariants[product.id] || 0;
+        const activeVariant = product.variants[selectedIdx];
+        const badgeClass =
+          product.badgeType === "new"
+            ? "is-new"
+            : product.badgeType === "preorder"
+            ? "is-preorder"
+            : "";
+
+        return `
+          <article class="product-card" data-product-id="${product.id}">
+            <div class="product-media">
+              <img src="${product.image}" alt="${product.name}" loading="lazy">
+              <span class="product-badge ${badgeClass}">${product.badge}</span>
+            </div>
+            <div class="product-body">
+              <div class="product-header">
+                <h3 class="product-title">${product.name}</h3>
+              </div>
+              <p class="product-desc">${product.desc}</p>
+              <div class="variant-group" role="group" aria-label="Pilih ukuran ${product.name}">
+                ${product.variants
+                  .map(
+                    (v, idx) => `
+                  <button type="button" class="variant-chip ${idx === selectedIdx ? "is-selected" : ""}" data-variant-idx="${idx}">
+                    ${v.label}
+                  </button>
+                `
+                  )
+                  .join("")}
+              </div>
+              <div class="product-footer">
+                <div class="product-price-wrap">
+                  <span class="product-price-label">Ukuran ${activeVariant.label}</span>
+                  <span class="product-price">${formatIDR(activeVariant.price)}</span>
+                </div>
+                <button type="button" class="btn btn-dark btn-sm" data-add-cart="${product.id}">
+                  + Keranjang
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    // Bind variant selection & add-to-cart
+    grid.querySelectorAll(".product-card").forEach((card) => {
+      const productId = card.dataset.productId;
+      card.querySelectorAll("[data-variant-idx]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          state.selectedVariants[productId] = Number(chip.dataset.variantIdx);
+          renderCatalog();
+        });
+      });
+
+      const addBtn = card.querySelector("[data-add-cart]");
+      if (addBtn) {
+        addBtn.addEventListener("click", () => {
+          addToCart(productId, state.selectedVariants[productId] || 0);
+        });
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Custom Cake Estimator
+     ------------------------------------------------------------------------ */
+  function initStudioEstimator() {
+    const styleWrap = document.getElementById("studioStyleOptions");
+    const rangeEl = document.getElementById("studioEstimateRange");
+    const leadEl = document.getElementById("studioEstimateLead");
+    const baseSelect = document.getElementById("studioBaseSelect");
+    const noteInput = document.getElementById("studioNoteInput");
+    const waBtn = document.getElementById("studioWhatsappBtn");
+
+    styleWrap.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-style]");
+      if (!btn) return;
+      styleWrap.querySelectorAll("[data-style]").forEach((el) => el.classList.remove("is-active"));
+      btn.classList.add("is-active");
+
+      state.studioStyle = {
+        label: btn.textContent.trim(),
+        min: Number(btn.dataset.min),
+        max: Number(btn.dataset.max),
+        lead: btn.dataset.lead
+      };
+
+      rangeEl.textContent = `${formatIDR(state.studioStyle.min)} – ${formatIDR(state.studioStyle.max)}`;
+      leadEl.textContent = `Estimasi pengerjaan: ${state.studioStyle.lead}`;
+    });
+
+    waBtn.addEventListener("click", () => {
+      const base = baseSelect.value;
+      const note = noteInput.value.trim();
+      const lines = [
+        "Halo Admin D'Cika Cakes & Bakery, saya ingin konsultasi Custom Cake:",
+        `- Model: ${state.studioStyle.label}`,
+        `- Base Rasa: ${base}`,
+        `- Estimasi Budget: ${formatIDR(state.studioStyle.min)} – ${formatIDR(state.studioStyle.max)}`
+      ];
+      if (note) lines.push(`- Tema/Ucapan: ${note}`);
+      lines.push("Mohon info ketersediaan jadwal pembuatannya ya. Terima kasih!");
+
+      const url = `https://wa.me/${data.brand.whatsappOrder}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Omnichannel Links & Outlet Locator
+     ------------------------------------------------------------------------ */
+  function initChannels() {
+    const grid = document.getElementById("channelGrid");
+    grid.innerHTML = data.brand.channels
+      .map(
+        (ch) => `
+        <a href="${ch.url}" target="_blank" rel="noopener noreferrer" class="channel-link">
+          <span>
+            ${ch.name}
+            <span class="channel-sub">${ch.sub}</span>
+          </span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+          </svg>
+        </a>
+      `
+      )
+      .join("");
+  }
+
+  function initOutlets() {
+    const tabs = document.getElementById("regionTabs");
+    tabs.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-region]");
+      if (!btn) return;
+      state.activeRegion = btn.dataset.region;
+      tabs.querySelectorAll("[data-region]").forEach((el) => {
+        el.classList.toggle("is-active", el.dataset.region === state.activeRegion);
+      });
+      renderOutlets();
+    });
+    renderOutlets();
+  }
+
+  function renderOutlets() {
+    const grid = document.getElementById("outletGrid");
+    const items =
+      state.activeRegion === "all"
+        ? data.outlets
+        : data.outlets.filter((o) => o.region === state.activeRegion);
+
+    grid.innerHTML = items
+      .map(
+        (o) => `
+        <article class="outlet-card">
+          <span class="outlet-area">${o.area}</span>
+          <h3 class="outlet-name">${o.name}</h3>
+          <p class="outlet-address">${o.address}</p>
+          <div class="outlet-actions">
+            <span class="tabular" style="color: var(--ink-muted); font-size: 0.78rem;">${o.hours}</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.name)}" target="_blank" rel="noopener noreferrer" class="outlet-map-link">
+              Buka Maps
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+      `
+      )
+      .join("");
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Order Bag Drawer & WhatsApp Checkout
+     ------------------------------------------------------------------------ */
+  function addToCart(productId, variantIdx) {
+    const product = data.products.find((p) => p.id === productId);
+    if (!product) return;
+    const variant = product.variants[variantIdx] || product.variants[0];
+    const key = `${product.id}__${variant.label}`;
+
+    const existing = state.cart.find((item) => item.key === key);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      state.cart.push({
+        key,
+        name: product.name,
+        variantLabel: variant.label,
+        price: variant.price,
+        image: product.image,
+        qty: 1
+      });
+    }
+
+    renderCart();
+    showToast(`${product.name} (${variant.label}) ditambahkan ke pesanan`);
+  }
+
+  function updateCartQty(key, delta) {
+    const idx = state.cart.findIndex((i) => i.key === key);
+    if (idx === -1) return;
+    state.cart[idx].qty += delta;
+    if (state.cart[idx].qty <= 0) {
+      state.cart.splice(idx, 1);
+    }
+    renderCart();
+  }
+
+  function renderCart() {
+    const countEl = document.getElementById("headerCartCount");
+    const bodyEl = document.getElementById("cartBody");
+    const totalEl = document.getElementById("cartTotalValue");
+    const checkoutBtn = document.getElementById("checkoutWhatsappBtn");
+
+    const totalItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
+    const totalPrice = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+    countEl.textContent = String(totalItems);
+    totalEl.textContent = formatIDR(totalPrice);
+    checkoutBtn.disabled = state.cart.length === 0;
+    checkoutBtn.style.opacity = state.cart.length === 0 ? "0.5" : "1";
+
+    if (state.cart.length === 0) {
+      bodyEl.innerHTML = `
+        <div class="cart-empty">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <p style="font-weight: 600; color: var(--ink-primary);">Keranjang masih kosong</p>
+          <p style="font-size: 0.88rem;">Pilih kue atau hampers dari katalog untuk membuat ringkasan pesanan WhatsApp otomatis.</p>
+        </div>
+      `;
+      return;
+    }
+
+    bodyEl.innerHTML = state.cart
+      .map(
+        (item) => `
+        <div class="cart-item">
+          <img src="${item.image}" alt="${item.name}">
+          <div>
+            <div class="cart-item-title">${item.name}</div>
+            <div class="cart-item-meta">Varian: ${item.variantLabel} · ${formatIDR(item.price)}</div>
+            <div class="cart-item-controls">
+              <div class="qty-stepper">
+                <button type="button" data-qty-dec="${item.key}" aria-label="Kurangi jumlah">−</button>
+                <span>${item.qty}</span>
+                <button type="button" data-qty-inc="${item.key}" aria-label="Tambah jumlah">+</button>
+              </div>
+              <span class="tabular" style="font-weight: 700; font-size: 0.9rem;">${formatIDR(item.price * item.qty)}</span>
+            </div>
+          </div>
+        </div>
+      `
+      )
+      .join("");
+
+    bodyEl.querySelectorAll("[data-qty-dec]").forEach((btn) => {
+      btn.addEventListener("click", () => updateCartQty(btn.dataset.qtyDec, -1));
+    });
+    bodyEl.querySelectorAll("[data-qty-inc]").forEach((btn) => {
+      btn.addEventListener("click", () => updateCartQty(btn.dataset.qtyInc, 1));
+    });
+  }
+
+  function initDrawerAndNav() {
+    const drawer = document.getElementById("orderDrawer");
+    const backdrop = document.getElementById("drawerBackdrop");
+    const openBtn = document.getElementById("openCartBtn");
+    const closeBtn = document.getElementById("closeCartBtn");
+    const checkoutBtn = document.getElementById("checkoutWhatsappBtn");
+
+    function setDrawer(open) {
+      drawer.classList.toggle("is-open", open);
+      backdrop.classList.toggle("is-open", open);
+      drawer.setAttribute("aria-hidden", String(!open));
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+
+    openBtn.addEventListener("click", () => setDrawer(true));
+    closeBtn.addEventListener("click", () => setDrawer(false));
+    backdrop.addEventListener("click", () => setDrawer(false));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setDrawer(false);
+    });
+
+    checkoutBtn.addEventListener("click", () => {
+      if (state.cart.length === 0) return;
+      const customerName = document.getElementById("orderCustomerName").value.trim() || "Pelanggan D'Cika";
+      const greeting = document.getElementById("orderCakeGreeting").value.trim();
+      const area = document.getElementById("orderBranchArea").value;
+      const total = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      const itemLines = state.cart.map(
+        (i, idx) => `${idx + 1}. ${i.name} (${i.variantLabel}) × ${i.qty} = ${formatIDR(i.price * i.qty)}`
+      );
+
+      const messageLines = [
+        "Halo Admin D'Cika Cakes & Bakery, saya ingin memesan:",
+        "",
+        ...itemLines,
+        "",
+        `Estimasi Total: ${formatIDR(total)}`,
+        `Nama Pemesan: ${customerName}`,
+        `Wilayah Outlet: ${area}`
+      ];
+
+      if (greeting) {
+        messageLines.push(`Ucapan di Kue: ${greeting}`);
+      }
+
+      const url = `https://wa.me/${data.brand.whatsappOrder}?text=${encodeURIComponent(messageLines.join("\n"))}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    // Mobile Nav Toggle
+    const mobileBtn = document.getElementById("mobileMenuBtn");
+    const mobileSheet = document.getElementById("mobileNavSheet");
+    mobileBtn.addEventListener("click", () => {
+      const isOpen = mobileSheet.classList.toggle("is-open");
+      mobileBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+    mobileSheet.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileSheet.classList.remove("is-open");
+        mobileBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // Boot
+  initHeroVideo();
+  initCatalog();
+  initStudioEstimator();
+  initChannels();
+  initOutlets();
+  renderCart();
+  initDrawerAndNav();
+})();

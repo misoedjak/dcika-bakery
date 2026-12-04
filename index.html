@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D'Cika Cakes &amp; Bakery — Dari Hati Untuk Semua Rasa</title>
+  <meta name="description" content="D'Cika Cakes & Bakery: Kue ulang tahun, London Cake, Cocoa Melt, Red Velvet, Cream Cheese Blueberry, roti lembut tanpa pengawet, dan hampers Halal MUI sejak 2011.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header (Solid D'Cika Orange Bar) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#beranda" class="brand-mark" aria-label="D'Cika Cakes & Bakery Beranda">
+        <span class="brand-logo-pill">
+          <img src="assets/official/logo-navbar.png" alt="Logo Resmi D'Cika Cakes & Bakery" class="brand-logo-img">
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="#beranda" class="nav-link">Beranda</a>
+        <a href="#katalog" class="nav-link">Katalog Menu</a>
+        <a href="#custom-cake" class="nav-link">Custom Cake</a>
+        <a href="#cerita" class="nav-link">Tentang Kami</a>
+        <a href="#outlet" class="nav-link">Outlet</a>
+        <a href="#pesan" class="nav-link">Cara Pesan</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#katalog" class="btn btn-gold btn-nav-cta">Pesan di Sini</a>
+
+        <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Buka keranjang pesanan">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8h12l1 12H5L6 8Z"/>
+            <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+          </svg>
+          <span class="cart-count" id="headerCartCount">0</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Sheet -->
+  <nav class="mobile-nav-sheet" id="mobileNavSheet" aria-label="Navigasi seluler">
+    <a href="#beranda" class="nav-link">Beranda</a>
+    <a href="#katalog" class="nav-link">Katalog Menu</a>
+    <a href="#custom-cake" class="nav-link">Custom Cake</a>
+    <a href="#cerita" class="nav-link">Tentang Kami</a>
+    <a href="#outlet" class="nav-link">Outlet</a>
+    <a href="#pesan" class="nav-link">Cara Pesan</a>
+  </nav>
+
+  <main>
+    <!-- Full-Bleed Cinematic Video Hero -->
+    <section class="video-hero" id="beranda">
+      <video class="hero-video-bg" id="heroVideo" autoplay muted loop playsinline poster="assets/official/store-interior.jpg">
+        <source src="assets/official/dcika-hero.mp4" type="video/mp4">
+      </video>
+      <div class="hero-video-scrim" aria-hidden="true"></div>
+
+      <div class="container video-hero-content">
+        <h1 class="video-hero-title">
+          Dari Hati Untuk<br>Semua Rasa
+        </h1>
+        <p class="video-hero-lead">
+          Dipanggang segar setiap hari tanpa pengawet — kue ulang tahun custom, London Cake, dan roti lembut bersertifikat Halal MUI dari 30+ outlet sejak 2011.
+        </p>
+        <div class="video-hero-cta">
+          <a href="#katalog" class="btn btn-gold btn-hero-cta">
+            <span>Pesan di Sini</span>
+            <span class="btn-arrow-dot btn-arrow-dot-lg" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom-Left Video Controls (Maganta Kreasi inspired) -->
+      <div class="video-controls-bar">
+        <button type="button" class="video-ctrl-btn" id="heroPlayPauseBtn" aria-label="Jeda atau putar video">
+          <svg id="iconPause" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
+          </svg>
+          <svg id="iconPlay" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none;" aria-hidden="true">
+            <polygon points="6 4 20 12 6 20 6 4"/>
+          </svg>
+        </button>
+
+        <button type="button" class="video-ctrl-btn" id="heroMuteBtn" aria-label="Aktifkan atau matikan suara video">
+          <svg id="iconMuted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+          <svg id="iconUnmuted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="display:none;" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+        </button>
+
+        <span class="video-ctrl-divider" aria-hidden="true"></span>
+
+        <a href="#cerita" class="video-ctrl-caption">
+          <span>D'Cika Cakes &amp; Bakery — The Great Taste</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Thin Video Progress Bar -->
+      <div class="video-progress-track" aria-hidden="true">
+        <div class="video-progress-fill" id="heroVideoProgress"></div>
+      </div>
+    </section>
+
+    <!-- Trust & Proof Architectural Band -->
+    <div class="proof-band">
+      <div class="container proof-band-grid">
+        <div class="proof-band-item"><span class="proof-band-dot" aria-hidden="true"></span><span>Halal Indonesia &amp; LP-POM MUI</span></div>
+        <div class="proof-band-item"><span class="proof-band-dot" aria-hidden="true"></span><span>Fresh Dipanggang Tanpa Pengawet</span></div>
+        <div class="proof-band-item"><span class="proof-band-dot" aria-hidden="true"></span><span>30+ Outlet Jabodetabek &amp; Sulawesi</span></div>
+        <div class="proof-band-item"><span class="proof-band-dot" aria-hidden="true"></span><span>GoFood · GrabFood · ShopeeFood</span></div>
+      </div>
+    </div>
+
+    <!-- Interactive Katalog Section -->
+    <section class="section" id="katalog">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Katalog Menu &amp; Harga Resmi</h2>
+          <p class="section-desc">
+            Pilih ukuran kue untuk melihat harga langsung dalam Rupiah, lalu masukkan ke keranjang pesanan untuk dikirim otomatis ke WhatsApp resmi D'Cika.
+          </p>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="filter-pills" id="categoryFilters" role="tablist" aria-label="Filter kategori menu">
+            <!-- Populated by app.js -->
+          </div>
+          <label class="catalog-search">
+            <span class="sr-only">Cari kue atau roti</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input type="search" id="catalogSearchInput" placeholder="Cari London Cake, Blueberry, Hampers...">
+          </label>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Cake & Celebration Studio (Deep Cacao) -->
+    <section class="section section-cacao" id="custom-cake">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Studio Kue Perayaan &amp; Custom Cake</h2>
+          <p class="section-desc">
+            Dari Photo Cake ulang tahun anak, 2-Tier Celebration Cake, hingga 3D Fondant Modeling dan Party Size 40×60 cm untuk acara kantor maupun keluarga besar.
+          </p>
+        </div>
+
+        <div class="studio-layout">
+          <div class="studio-tiers">
+            <div class="tier-row">
+              <div>
+                <h3 class="tier-name">Photo Cake &amp; Karakter Mainan</h3>
+                <p class="tier-detail">Ukuran 16 cm hingga 24 cm dengan cetak foto edible tajam atau topper karakter pilihan.</p>
+              </div>
+              <span class="tier-price">Rp 200.000 – 330.000</span>
+            </div>
+            <div class="tier-row">
+              <div>
+                <h3 class="tier-name">2-Tier Birthday Cake</h3>
+                <p class="tier-detail">Kue tingkat dua ukuran 24+20 cm atau 24×24+16 cm untuk perayaan lebih meriah.</p>
+              </div>
+              <span class="tier-price">Rp 404.000 – 425.500</span>
+            </div>
+            <div class="tier-row">
+              <div>
+                <h3 class="tier-name">3D Fondant &amp; Modeling Cake</h3>
+                <p class="tier-detail">Dekorasi fondant kustom buatan tangan oleh tim dekorator patisserie D'Cika (Pre-Order H-2).</p>
+              </div>
+              <span class="tier-price">Rp 314.000 – 600.000</span>
+            </div>
+            <div class="tier-row">
+              <div>
+                <h3 class="tier-name">Party Size 30×40 hingga 40×60 cm</h3>
+                <p class="tier-detail">Tersedia untuk Blackforest, Opera, Red Velvet, Cream Cheese Blueberry, hingga Fruit Garden.</p>
+              </div>
+              <span class="tier-price">Rp 435.000 – 1.405.000</span>
+            </div>
+          </div>
+
+          <!-- Interactive Custom Cake Estimator -->
+          <div class="estimator-panel">
+            <h3 class="estimator-title">Simulasi Cepat Custom Cake</h3>
+
+            <div class="field-group">
+              <span class="field-label">Model Kue</span>
+              <div class="option-grid" id="studioStyleOptions">
+                <button type="button" class="studio-option is-active" data-style="photo" data-min="200000" data-max="330000" data-lead="Same Day / H-1">Photo Cake (20–24 cm)</button>
+                <button type="button" class="studio-option" data-style="tier" data-min="404000" data-max="425500" data-lead="Pre-Order H-2">2-Tier Birthday</button>
+                <button type="button" class="studio-option" data-style="fondant" data-min="314000" data-max="600000" data-lead="Pre-Order H-2">3D Fondant Modeling</button>
+                <button type="button" class="studio-option" data-style="party" data-min="435000" data-max="1065000" data-lead="Pre-Order H-2">Party Size (30×40 – 40×60)</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="studioBaseSelect" class="field-label">Base Rasa Favorit</label>
+              <select id="studioBaseSelect" class="studio-select">
+                <option value="Blackforest Classic">Blackforest Classic</option>
+                <option value="Cream Cheese Blueberry">Cream Cheese Blueberry</option>
+                <option value="Red Velvet">Red Velvet</option>
+                <option value="Opera Cake">Opera Cake</option>
+                <option value="Double Chocolate">Double Chocolate</option>
+                <option value="Coklat Tiramisu">Coklat Tiramisu</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="studioNoteInput" class="field-label">Ucapan / Tema Singkat (Opsional)</label>
+              <input type="text" id="studioNoteInput" class="studio-select" placeholder="Contoh: Happy Birthday Nadia ke-7, tema pastel">
+            </div>
+
+            <div class="estimator-result">
+              <div>
+                <div class="estimate-range" id="studioEstimateRange">Rp 200.000 – Rp 330.000</div>
+                <div class="estimate-note" id="studioEstimateLead">Estimasi pengerjaan: Same Day / H-1</div>
+              </div>
+              <button type="button" class="btn btn-primary" id="studioWhatsappBtn">
+                Konsultasi di WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Heritage & Quality Story (Warm Linen) -->
+    <section class="section section-linen" id="cerita">
+      <div class="container story-grid">
+        <div class="story-media">
+          <img src="assets/official/store-interior.jpg" alt="Interior outlet resmi D'Cika Cakes & Bakery">
+        </div>
+
+        <div class="story-content">
+          <h2 class="section-title">Dari Bazar Bekasi ke 30+ Outlet di Indonesia</h2>
+          <p class="story-body">
+            Didirikan pada tahun <strong>2011</strong> oleh <strong>La Ode Haerun Ghowe</strong>, perjalanan D'Cika Cakes &amp; Bakery dimulai dari langkah sederhana — mengikuti bazar lokal dan memasarkan kue dari perumahan ke perumahan di sekitar Bekasi.
+          </p>
+          <p class="story-body">
+            Konsistensi menjaga tekstur roti yang empuk, rasa kue yang tidak membuat eneg, dan harga yang tetap bersahabat membuat D'Cika tumbuh menjadi oleh-oleh dan toko kue pilihan keluarga di Jabodetabek hingga Makassar dan Kendari.
+          </p>
+
+          <div class="pillars-list">
+            <div class="pillar-row">
+              <svg class="pillar-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/>
+              </svg>
+              <div>
+                <h3 class="pillar-title">Resmi Halal MUI &amp; Dinas Kesehatan</h3>
+                <p class="pillar-desc">Seluruh proses produksi dan bahan baku mengantongi sertifikasi Halal resmi LP-POM MUI serta standar higienitas Dinas Kesehatan.</p>
+              </div>
+            </div>
+            <div class="pillar-row">
+              <svg class="pillar-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <div>
+                <h3 class="pillar-title">Dipanggang Segar Tanpa Pengawet</h3>
+                <p class="pillar-desc">Setiap roti, bolu marble, brownies, dan sponge cake diproduksi harian tanpa bahan pengawet agar kesegaran dan kelembutannya terjaga.</p>
+              </div>
+            </div>
+            <div class="pillar-row">
+              <svg class="pillar-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+              </svg>
+              <div>
+                <h3 class="pillar-title">Kualitas Patisserie, Harga Keluarga</h3>
+                <p class="pillar-desc">Menghadirkan pengalaman kue spesial untuk ulang tahun, hantaran kantor, maupun camilan harian tanpa terasa eksklusif secara harga.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Omnichannel & Community Band (Committed Persimmon) -->
+    <section class="section section-persimmon" id="pesan">
+      <div class="container community-layout">
+        <div>
+          <h2 class="section-title">Pesan Dari Mana Saja, Kapan Saja.</h2>
+          <p class="section-desc" style="margin-top: 16px;">
+            Butuh kue ulang tahun mendadak hari ini atau mau berburu promo harian hingga 50%? Seluruh kanal resmi D'Cika — mulai dari WhatsApp, pesan-antar instan, hingga Official Store marketplace — terhubung di satu tempat.
+          </p>
+          <div class="hero-cta-row" style="margin-top: 28px;">
+            <a href="https://www.instagram.com/dcikabakery/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Ikuti @dcikabakery (176K)
+            </a>
+            <a href="https://linktr.ee/dcikacakesandbakery" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              Lihat Price List PDF 2026
+            </a>
+          </div>
+        </div>
+
+        <div class="channel-grid" id="channelGrid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Outlet & Wilayah Locator -->
+    <section class="section" id="outlet">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Jaringan Outlet Jabodetabek &amp; Sulawesi</h2>
+          <p class="section-desc">
+            Temukan area cabang terdekat untuk kunjungan langsung, pengambilan pre-order, atau pengiriman instan ke alamatmu.
+          </p>
+        </div>
+
+        <div class="region-tabs" id="regionTabs" role="tablist" aria-label="Pilih wilayah outlet">
+          <button type="button" class="region-tab is-active" data-region="all">Semua Wilayah</button>
+          <button type="button" class="region-tab" data-region="bekasi">Bekasi</button>
+          <button type="button" class="region-tab" data-region="jakarta">Jakarta</button>
+          <button type="button" class="region-tab" data-region="depok-bogor">Depok &amp; Bogor</button>
+          <button type="button" class="region-tab" data-region="sulawesi">Makassar &amp; Kendari</button>
+        </div>
+
+        <div class="outlet-grid" id="outletGrid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Architectural Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#beranda" class="brand-mark">
+            <img src="assets/official/logo-navbar.png" alt="Logo Resmi D'Cika Cakes & Bakery" class="brand-logo-img brand-logo-footer">
+          </a>
+          <p class="footer-brand-desc">
+            Dari Hati Untuk Semua Rasa. Toko kue dan roti bersertifikat Halal MUI tanpa pengawet yang menemani perayaan keluarga Indonesia sejak 2011.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Navigasi</h3>
+          <ul class="footer-links">
+            <li><a href="#katalog">Katalog Menu 2026</a></li>
+            <li><a href="#custom-cake">Studio Custom Cake</a></li>
+            <li><a href="#cerita">Cerita &amp; Sertifikasi</a></li>
+            <li><a href="#outlet">Lokasi Outlet</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Pemesanan Resmi</h3>
+          <ul class="footer-links">
+            <li><a href="https://wa.me/6281953208989" target="_blank" rel="noopener noreferrer">WhatsApp: +62 819-5320-8989</a></li>
+            <li><a href="https://gofood.link/a/HL9XXmy" target="_blank" rel="noopener noreferrer">GoFood Official</a></li>
+            <li><a href="https://id.shp.ee/rGWxumB" target="_blank" rel="noopener noreferrer">Shopee Mall</a></li>
+            <li><a href="https://tk.tokopedia.com/ZS5FhQxf2/" target="_blank" rel="noopener noreferrer">Tokopedia Official</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Kontak &amp; Komunitas</h3>
+          <ul class="footer-links">
+            <li>Head Office: (021) 8694-1167</li>
+            <li><a href="https://www.instagram.com/dcikabakery/" target="_blank" rel="noopener noreferrer">Instagram @dcikabakery</a></li>
+            <li><a href="https://www.tiktok.com/@dcikabakery" target="_blank" rel="noopener noreferrer">TikTok @dcikabakery</a></li>
+            <li><a href="https://linktr.ee/dcikacakesandbakery" target="_blank" rel="noopener noreferrer">Linktree &amp; Price List 2026</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 D'Cika Cakes &amp; Bakery. The Great Taste.</span>
+        <div style="display: flex; align-items: center; gap: 20px;">
+          <span>Halal MUI &amp; Dinas Kesehatan Certified</span>
+          <a href="admin.html" style="color: #FFFFFF; font-weight: 600; text-decoration: underline;">Admin Login</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-out Order Bag Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="order-drawer" id="orderDrawer" aria-label="Keranjang Pesanan WhatsApp" aria-hidden="true">
+    <div class="drawer-header">
+      <h2 class="drawer-title">Keranjang Pesanan</h2>
+      <button type="button" class="drawer-close" id="closeCartBtn" aria-label="Tutup keranjang">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="cartBody">
+      <!-- Populated by app.js -->
+    </div>
+
+    <div class="drawer-footer" id="cartFooter">
+      <div class="drawer-form">
+        <input type="text" id="orderCustomerName" class="drawer-input" placeholder="Nama Pemesan">
+        <input type="text" id="orderCakeGreeting" class="drawer-input" placeholder="Ucapan di Kue (Opsional, mis: HBD Ibu)">
+        <select id="orderBranchArea" class="drawer-input" aria-label="Pilih wilayah pengiriman">
+          <option value="Bekasi">Wilayah Bekasi</option>
+          <option value="Jakarta">Wilayah Jakarta</option>
+          <option value="Depok & Bogor">Wilayah Depok &amp; Bogor</option>
+          <option value="Makassar & Kendari">Wilayah Makassar &amp; Kendari</option>
+        </select>
+      </div>
+      <div class="drawer-total-row">
+        <span>Estimasi Total</span>
+        <span class="drawer-total-value" id="cartTotalValue">Rp 0</span>
+      </div>
+      <button type="button" class="btn btn-primary" id="checkoutWhatsappBtn" style="width: 100%;">
+        Kirim Pesanan ke WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
