@@ -405,6 +405,7 @@
   let outletMap = null;
   let outletMarkerLayer = null;
   let outletMarkerByName = {};
+  let lastMappedRegion = null;
 
   function initOutletMap() {
     const mapEl = document.getElementById("outletMap");
@@ -412,22 +413,36 @@
 
     outletMap = window.L.map(mapEl, {
       scrollWheelZoom: false,
-      zoomControl: true
-    }).setView([-6.26, 106.92], 11);
+      zoomControl: true,
+      zoomAnimation: true,
+      fadeAnimation: true,
+      markerZoomAnimation: true,
+      inertia: true,
+      inertiaDeceleration: 2400,
+      zoomSnap: 0.25
+    }).setView([-6.265, 106.925], 11);
 
     window.L.tileLayer(
       "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
       {
         attribution: "&copy; OpenStreetMap contributors",
-        maxZoom: 18
+        maxZoom: 18,
+        keepBuffer: 6,
+        updateWhenIdle: false
       }
     ).addTo(outletMap);
 
     outletMarkerLayer = window.L.layerGroup().addTo(outletMap);
   }
 
-  function updateOutletMap(items) {
+  function updateOutletMap(items, shouldAnimate = true) {
     if (!outletMap || !outletMarkerLayer || typeof window.L === "undefined") return;
+
+    // Skip rebuilding markers & re-flying if region did not change (e.g. "See More" toggle)
+    if (lastMappedRegion === state.activeRegion) return;
+    const prevRegion = lastMappedRegion;
+    lastMappedRegion = state.activeRegion;
+
     outletMarkerLayer.clearLayers();
     outletMarkerByName = {};
 
@@ -452,25 +467,36 @@
           <div class="dcika-map-popup-addr">${o.address}</div>
           <div class="dcika-map-popup-foot">
             <span>${o.hours}</span>
-            <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="dcika-map-popup-link">Buka Maps ↗</a>
+            <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="dcika-map-popup-link">${i18n.t("outlet.openMaps")} ↗</a>
           </div>
         </div>
       `;
 
       const marker = window.L.marker([o.lat, o.lng], { icon })
-        .bindPopup(popupHtml)
+        .bindPopup(popupHtml, { autoPanPadding: [40, 40] })
         .addTo(outletMarkerLayer);
 
       outletMarkerByName[o.name] = { marker, lat: o.lat, lng: o.lng };
     });
 
-    if (coords.length > 0) {
+    if (coords.length > 0 && shouldAnimate && prevRegion !== null) {
+      const isCrossIsland = prevRegion === "sulawesi" || state.activeRegion === "sulawesi";
+      const flyDuration = isCrossIsland ? 1.75 : 1.3;
+      const flyEase = isCrossIsland ? 0.15 : 0.18;
+
       if (state.activeRegion === "all") {
-        // Default smooth focus on Jabodetabek (dense cluster) so pins look super inviting
-        outletMap.flyTo([-6.265, 106.925], 11, { duration: 0.9 });
+        outletMap.flyTo([-6.265, 106.925], 11, {
+          duration: flyDuration,
+          easeLinearity: flyEase
+        });
       } else {
         const bounds = window.L.latLngBounds(coords);
-        outletMap.flyToBounds(bounds, { padding: [44, 44], maxZoom: 13, duration: 0.9 });
+        outletMap.flyToBounds(bounds, {
+          padding: [48, 48],
+          maxZoom: 13,
+          duration: flyDuration,
+          easeLinearity: flyEase
+        });
       }
     }
   }
@@ -527,15 +553,21 @@
       )
       .join("");
 
-    // Clicking an outlet card smoothly flies the map to that pin and opens its popup
+    // Clicking an outlet card smoothly glides the map to that pin and opens popup on arrival
     grid.querySelectorAll(".outlet-card").forEach((card) => {
       card.addEventListener("click", (e) => {
         if (e.target.closest("a")) return;
         const entry = outletMarkerByName[card.dataset.outletName];
         if (entry && outletMap) {
-          outletMap.flyTo([entry.lat, entry.lng], 14, { duration: 0.8 });
-          entry.marker.openPopup();
+          outletMap.closePopup();
           document.getElementById("outletMap").scrollIntoView({ behavior: "smooth", block: "center" });
+          outletMap.once("moveend", () => {
+            entry.marker.openPopup();
+          });
+          outletMap.flyTo([entry.lat, entry.lng], 14, {
+            duration: 1.35,
+            easeLinearity: 0.16
+          });
         }
       });
     });

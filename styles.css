@@ -1862,6 +1862,14 @@ img {
   filter: saturate(0.7) contrast(0.96) brightness(1.03);
 }
 
+.outlet-map .leaflet-tile {
+  transition: opacity 0.35s ease !important;
+}
+
+.outlet-map .leaflet-popup {
+  transition: opacity 0.28s var(--ease-out-expo), transform 0.28s var(--ease-out-expo);
+}
+
 .map-floating-hint {
   position: absolute;
   left: 16px;
