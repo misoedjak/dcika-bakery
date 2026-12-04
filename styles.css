@@ -2283,20 +2283,30 @@ img {
     font-size: 0.74rem;
   }
 
-  /* Compact 2x2 Proof Band */
+  /* Ultra-slim 1-row Proof Strip on Mobile */
   .proof-band {
-    padding-block: 14px;
+    padding-block: 10px;
   }
 
   .proof-band-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px 12px;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 16px;
+  }
+
+  .proof-band-grid::-webkit-scrollbar {
+    display: none;
   }
 
   .proof-band-item {
-    font-size: 0.76rem;
-    gap: 7px;
-    line-height: 1.3;
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 0.74rem;
+    gap: 6px;
+    line-height: 1.2;
   }
 
   .proof-band-dot {
