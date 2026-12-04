@@ -52,6 +52,7 @@
     activeRegion: "all",
     priceRegion: "jabodetabek",
     showAllMobile: false,
+    showAllOutlets: false,
     selectedVariants: {},
     cart: [],
     studioStyle: {
@@ -408,6 +409,7 @@
       const btn = e.target.closest("[data-region]");
       if (!btn) return;
       state.activeRegion = btn.dataset.region;
+      state.showAllOutlets = false;
       tabs.querySelectorAll("[data-region]").forEach((el) => {
         el.classList.toggle("is-active", el.dataset.region === state.activeRegion);
       });
@@ -418,12 +420,18 @@
 
   function renderOutlets() {
     const grid = document.getElementById("outletGrid");
+    const moreWrap = document.getElementById("outletMoreWrap");
     const items =
       state.activeRegion === "all"
         ? data.outlets
         : data.outlets.filter((o) => o.region === state.activeRegion);
 
-    grid.innerHTML = items
+    const INITIAL_LIMIT = 6;
+    const hasMore = items.length > INITIAL_LIMIT;
+    const visibleItems =
+      hasMore && !state.showAllOutlets ? items.slice(0, INITIAL_LIMIT) : items;
+
+    grid.innerHTML = visibleItems
       .map(
         (o) => `
         <article class="outlet-card">
@@ -443,6 +451,25 @@
       `
       )
       .join("");
+
+    if (moreWrap) {
+      if (hasMore) {
+        moreWrap.innerHTML = `
+          <button type="button" class="btn btn-outline btn-sm" id="toggleAllOutletsBtn">
+            ${state.showAllOutlets ? "Tampilkan Lebih Ringkas" : `Lihat Semua Outlet (${items.length})`}
+          </button>
+        `;
+        const toggleBtn = document.getElementById("toggleAllOutletsBtn");
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", () => {
+            state.showAllOutlets = !state.showAllOutlets;
+            renderOutlets();
+          });
+        }
+      } else {
+        moreWrap.innerHTML = "";
+      }
+    }
   }
 
   /* ------------------------------------------------------------------------

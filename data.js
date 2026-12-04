@@ -287,93 +287,46 @@ window.DCIKA_DATA = {
   ],
 
   outlets: [
-    {
-      region: "bekasi",
-      regionLabel: "Bekasi",
-      name: "D'Cika Ir. H. Juanda (Dekat Stasiun Bekasi)",
-      area: "Bekasi Timur · Pioneer Area",
-      address: "Jl. Ir. H. Juanda, Bekasi — area perintisan pertama D'Cika sejak 2011.",
-      hours: "08.00 – 21.00 WIB"
-    },
-    {
-      region: "bekasi",
-      regionLabel: "Bekasi",
-      name: "D'Cika Bulak Kapal",
-      area: "Bekasi Timur",
-      address: "Kawasan Bulak Kapal, Bekasi Timur — lengkap untuk tart ulang tahun & roti harian.",
-      hours: "08.00 – 21.00 WIB"
-    },
-    {
-      region: "bekasi",
-      regionLabel: "Bekasi",
-      name: "D'Cika Grand Galaxy & Jatiwaringin",
-      area: "Bekasi Selatan & Pondok Gede",
-      address: "Melayani area Grand Galaxy, Jatimakmur, Jatiwaringin, hingga Tambun.",
-      hours: "08.00 – 21.00 WIB"
-    },
-    {
-      region: "jakarta",
-      regionLabel: "Jakarta",
-      name: "D'Cika Cempaka Putih",
-      area: "Jakarta Pusat",
-      address: "Jl. Cempaka Putih Raya No. 112, Jakarta Pusat.",
-      hours: "08.00 – 21.00 WIB"
-    },
-    {
-      region: "jakarta",
-      regionLabel: "Jakarta",
-      name: "D'Cika Pondok Kelapa & Pinang Ranti",
-      area: "Jakarta Timur",
-      address: "Tersedia di Pondok Kelapa, Pinang Ranti, Cawang, Condet, dan Kramat Jati.",
-      hours: "08.00 – 21.00 WIB"
-    },
-    {
-      region: "jakarta",
-      regionLabel: "Jakarta",
-      name: "D'Cika Jagakarsa & Lenteng Agung",
-      area: "Jakarta Selatan",
-      address: "Jl. Moh. Kahfi 1, Jagakarsa serta area Lenteng Agung & Tebet.",
-      hours: "08.00 – 21.00 WIB"
-    },
-    {
-      region: "depok-bogor",
-      regionLabel: "Depok & Bogor",
-      name: "D'Cika Sawangan (Cabang ke-34)",
-      area: "Depok",
-      address: "Kawasan Sawangan, Depok — melayani takeaway, GoFood, GrabFood, & ShopeeFood.",
-      hours: "08.00 – 21.00 WIB"
-    },
-    {
-      region: "depok-bogor",
-      regionLabel: "Depok & Bogor",
-      name: "D'Cika Margonda",
-      area: "Depok",
-      address: "Koridor utama Margonda Raya, Depok — strategis untuk oleh-oleh & cake dadakan.",
-      hours: "08.00 – 21.00 WIB"
-    },
-    {
-      region: "depok-bogor",
-      regionLabel: "Depok & Bogor",
-      name: "D'Cika Area Bogor",
-      area: "Bogor",
-      address: "Melayani pemesanan cake & hampers wilayah Kota dan Kabupaten Bogor (Price List 2026 Jabodetabek).",
-      hours: "08.00 – 21.00 WIB"
-    },
-    {
-      region: "sulawesi",
-      regionLabel: "Makassar & Kendari",
-      name: "D'Cika Makassar",
-      area: "Sulawesi Selatan",
-      address: "Cabang resmi wilayah Makassar dengan katalog & Price List 2026 Sulawesi.",
-      hours: "08.00 – 21.00 WITA"
-    },
-    {
-      region: "sulawesi",
-      regionLabel: "Makassar & Kendari",
-      name: "D'Cika Kendari",
-      area: "Sulawesi Tenggara",
-      address: "Cabang resmi wilayah Kendari — tersedia whole cake, slice, roti, dan hampers.",
-      hours: "08.00 – 21.00 WITA"
-    }
+    // Bekasi (12)
+    { region: "bekasi", regionLabel: "Bekasi", name: "D'Cika Stasiun Bekasi", area: "Bekasi Timur · Pioneer 2011", address: "Jl. Ir. H. Juanda No. 46A, Margahayu, Kec. Bekasi Timur, Kota Bekasi.", hours: "08.00 – 21.00 WIB" },
+    { region: "bekasi", regionLabel: "Bekasi", name: "D'Cika Bulak Kapal", area: "Bekasi Timur", address: "Kawasan Bulak Kapal, Bekasi Timur — lengkap untuk tart ulang tahun & roti harian.", hours: "08.00 – 21.00 WIB" },
+    { region: "bekasi", regionLabel: "Bekasi", name: "D'Cika Grand Galaxy City", area: "Bekasi Selatan", address: "Ruko Grand Galaxy City RGJ Blok 528, Jl. Pulo Sirih Barat Raya, Jaka Setia, Bekasi Selatan.", hours: "08.00 – 21.00 WIB" },
+    { region: "bekasi", regionLabel: "Bekasi", name: "D'Cika Bintara", area: "Bekasi Barat", address: "Jl. Bintara No. 9D, Bintara, Kec. Bekasi Barat, Kota Bekasi.", hours: "08.00 – 21.00 WIB" },
+    { region: "bekasi", regionLabel: "Bekasi", name: "D'Cika Harapan Indah", area: "Medan Satria, Bekasi", address: "Kawasan Harapan Indah, Medan Satria, Kota Bekasi.", hours: "08.00 – 21.00 WIB" },
+    { region: "bekasi", regionLabel: "Bekasi", name: "D'Cika Duta Harapan", area: "Bekasi Utara", address: "Kawasan Duta Harapan, Bekasi Utara, Kota Bekasi.", hours: "08.00 – 21.00 WIB" },
+    { region: "bekasi", regionLabel: "Bekasi", name: "D'Cika Jatiwaringin", area: "Pondok Gede, Bekasi", address: "Jl. Raya Jatiwaringin, Pondok Gede, Kota Bekasi.", hours: "08.00 – 21.00 WIB" },
+    { region: "bekasi", regionLabel: "Bekasi", name: "D'Cika Jatimakmur", area: "Pondok Gede, Bekasi", address: "Kawasan Jatimakmur, Pondok Gede, Kota Bekasi.", hours: "08.00 – 21.00 WIB" },
+    { region: "bekasi", regionLabel: "Bekasi", name: "D'Cika Tambun", area: "Tambun, Kab. Bekasi", address: "Koridor utama Tambun, Kabupaten Bekasi — melayani takeaway & pesan antar instan.", hours: "08.00 – 21.00 WIB" },
+    { region: "bekasi", regionLabel: "Bekasi", name: "D'Cika Cikarang Utara", area: "Cikarang, Kab. Bekasi", address: "Jl. Kasuari Raya Blok A, Mekarmukti, Kec. Cikarang Utara, Kabupaten Bekasi.", hours: "08.00 – 21.00 WIB" },
+    { region: "bekasi", regionLabel: "Bekasi", name: "D'Cika Jababeka Cikarang", area: "Jababeka, Kab. Bekasi", address: "Kawasan Komersial Jababeka, Cikarang — siap untuk pesanan kantor & perayaan.", hours: "08.00 – 21.00 WIB" },
+    { region: "bekasi", regionLabel: "Bekasi", name: "D'Cika Jatiasih", area: "Jatiasih, Bekasi", address: "Kawasan Jatiasih, Kota Bekasi.", hours: "08.00 – 21.00 WIB" },
+
+    // Jakarta (10)
+    { region: "jakarta", regionLabel: "Jakarta", name: "D'Cika Cempaka Putih", area: "Jakarta Pusat", address: "Jl. Cempaka Putih Raya No. 112, Kec. Cempaka Putih, Jakarta Pusat.", hours: "08.00 – 21.00 WIB" },
+    { region: "jakarta", regionLabel: "Jakarta", name: "D'Cika Tebet", area: "Jakarta Selatan", address: "Jl. Tebet Barat Dalam Raya No. 57, Tebet Barat, Kec. Tebet, Jakarta Selatan.", hours: "08.00 – 21.00 WIB" },
+    { region: "jakarta", regionLabel: "Jakarta", name: "D'Cika Condet", area: "Jakarta Timur", address: "Jl. Raya Condet No. 01G, Balekambang, Kec. Kramat Jati, Jakarta Timur.", hours: "08.00 – 21.00 WIB" },
+    { region: "jakarta", regionLabel: "Jakarta", name: "D'Cika Rawamangun", area: "Jakarta Timur", address: "Jl. Balai Pustaka Timur No. 39, Rawamangun, Kec. Pulo Gadung, Jakarta Timur.", hours: "08.00 – 21.00 WIB" },
+    { region: "jakarta", regionLabel: "Jakarta", name: "D'Cika Pondok Kelapa", area: "Jakarta Timur", address: "Kawasan Pondok Kelapa, Duren Sawit, Kota Jakarta Timur.", hours: "08.00 – 21.00 WIB" },
+    { region: "jakarta", regionLabel: "Jakarta", name: "D'Cika Pinang Ranti", area: "Jakarta Timur", address: "Kawasan Pinang Ranti / Pondok Gede, Jakarta Timur.", hours: "08.00 – 21.00 WIB" },
+    { region: "jakarta", regionLabel: "Jakarta", name: "D'Cika Cawang", area: "Jakarta Timur", address: "Kawasan Cawang, Kec. Kramat Jati, Jakarta Timur.", hours: "08.00 – 21.00 WIB" },
+    { region: "jakarta", regionLabel: "Jakarta", name: "D'Cika Kramat Jati", area: "Jakarta Timur", address: "Kawasan Kramat Jati, Kota Jakarta Timur.", hours: "08.00 – 21.00 WIB" },
+    { region: "jakarta", regionLabel: "Jakarta", name: "D'Cika Jagakarsa", area: "Jakarta Selatan", address: "Jl. Moh. Kahfi 1, Kec. Jagakarsa, Kota Jakarta Selatan.", hours: "08.00 – 21.00 WIB" },
+    { region: "jakarta", regionLabel: "Jakarta", name: "D'Cika Lenteng Agung", area: "Jakarta Selatan", address: "Kawasan Lenteng Agung, Kec. Jagakarsa, Jakarta Selatan.", hours: "08.00 – 21.00 WIB" },
+
+    // Depok & Bogor (6)
+    { region: "depok-bogor", regionLabel: "Depok & Bogor", name: "D'Cika Sawangan (Cabang ke-34)", area: "Sawangan, Depok", address: "Jl. Raya Muchtar No. 119, Sawangan Baru, Kec. Sawangan, Kota Depok.", hours: "08.00 – 21.00 WIB" },
+    { region: "depok-bogor", regionLabel: "Depok & Bogor", name: "D'Cika Sentosa Depok II", area: "Sukmajaya, Depok", address: "Jl. Sentosa Raya No. 55, Mekar Jaya, Kec. Sukmajaya, Kota Depok.", hours: "08.00 – 21.00 WIB" },
+    { region: "depok-bogor", regionLabel: "Depok & Bogor", name: "D'Cika Margonda", area: "Margonda, Depok", address: "Koridor utama Margonda Raya, Kota Depok — strategis untuk cake & oleh-oleh.", hours: "08.00 – 21.00 WIB" },
+    { region: "depok-bogor", regionLabel: "Depok & Bogor", name: "D'Cika Cibubur", area: "Cibubur", address: "Kawasan Cibubur — melayani pembelian langsung, GoFood, GrabFood, & ShopeeFood.", hours: "08.00 – 21.00 WIB" },
+    { region: "depok-bogor", regionLabel: "Depok & Bogor", name: "D'Cika Cileungsi", area: "Cileungsi, Bogor", address: "Kawasan Cileungsi, Kabupaten Bogor.", hours: "08.00 – 21.00 WIB" },
+    { region: "depok-bogor", regionLabel: "Depok & Bogor", name: "D'Cika Kota Bogor", area: "Kota Bogor", address: "Melayani pemesanan cake & hampers wilayah Kota Bogor (Price List 2026 Jabodetabek).", hours: "08.00 – 21.00 WIB" },
+
+    // Makassar & Kendari (6)
+    { region: "sulawesi", regionLabel: "Makassar & Kendari", name: "D'Cika Tamalate (Daeng Tata)", area: "Makassar, Sulawesi Selatan", address: "Jl. Daeng Tata Raya No. 35A, Parang Tambung, Kec. Tamalate, Makassar.", hours: "08.00 – 21.00 WITA" },
+    { region: "sulawesi", regionLabel: "Makassar & Kendari", name: "D'Cika Panakkukang", area: "Makassar, Sulawesi Selatan", address: "Komplek Mirah II No. 48, Pandang, Kec. Panakkukang, Makassar.", hours: "08.00 – 21.00 WITA" },
+    { region: "sulawesi", regionLabel: "Makassar & Kendari", name: "D'Cika Cendrawasih", area: "Makassar, Sulawesi Selatan", address: "Kawasan Cendrawasih / Tanjung Bunga, Kota Makassar.", hours: "08.00 – 21.00 WITA" },
+    { region: "sulawesi", regionLabel: "Makassar & Kendari", name: "D'Cika BTP Makassar", area: "Makassar, Sulawesi Selatan", address: "Kawasan Bumi Tamalanrea Permai (BTP), Kota Makassar.", hours: "08.00 – 21.00 WITA" },
+    { region: "sulawesi", regionLabel: "Makassar & Kendari", name: "D'Cika Anaiwoi Kendari", area: "Kendari, Sulawesi Tenggara", address: "Jl. M.T. Haryono No. 73, Anaiwoi, Kec. Kadia, Kota Kendari.", hours: "08.00 – 21.00 WITA" },
+    { region: "sulawesi", regionLabel: "Makassar & Kendari", name: "D'Cika Anduonohu Kendari", area: "Kendari, Sulawesi Tenggara", address: "Kawasan Anduonohu, Kota Kendari — tersedia whole cake, slice, roti, dan hampers.", hours: "08.00 – 21.00 WITA" }
   ]
 };
