@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>D'Cika Cakes &amp; Bakery — Dari Hati Untuk Semua Rasa</title>
   <meta name="description" content="D'Cika Cakes & Bakery: Kue ulang tahun, London Cake, Cocoa Melt, Red Velvet, Cream Cheese Blueberry, roti lembut tanpa pengawet, dan hampers Halal MUI sejak 2011.">
+  <link rel="icon" type="image/png" href="assets/official/logo-official.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="D'Cika Cakes & Bakery — Dari Hati Untuk Semua Rasa">
+  <meta property="og:description" content="Katalog resmi 2026, simulasi Custom Cake, harga Jabodetabek & Sulawesi, serta pemesanan cepat via WhatsApp, GoFood, GrabFood, & ShopeeFood. Halal MUI & tanpa pengawet sejak 2011.">
+  <meta property="og:url" content="https://misoedjak.github.io/dcika-bakery/">
+  <meta property="og:image" content="https://misoedjak.github.io/dcika-bakery/assets/official/ig-london-cake.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -140,11 +147,33 @@
     <!-- Interactive Katalog Section -->
     <section class="section" id="katalog">
       <div class="container">
+        <!-- Active Promo Strip -->
+        <div class="promo-strip" aria-label="Promo aktif D'Cika">
+          <div class="promo-strip-items">
+            <span class="promo-tag">Promo Aktif</span>
+            <span class="promo-item"><strong>GoFood All Day Sale</strong> Diskon s/d 28%</span>
+            <span class="promo-sep" aria-hidden="true">·</span>
+            <span class="promo-item"><strong>GrabFood</strong> Diskon 13% Cream Cheese Blueberry</span>
+            <span class="promo-sep" aria-hidden="true">·</span>
+            <span class="promo-item"><strong>Sweet Fest</strong> Diskon 12%</span>
+          </div>
+          <a href="#pesan" class="promo-link">Lihat Kanal Promo →</a>
+        </div>
+
         <div class="section-head">
           <h2 class="section-title">Katalog Menu &amp; Harga Resmi</h2>
           <p class="section-desc">
-            Pilih ukuran kue untuk melihat harga langsung dalam Rupiah, lalu masukkan ke keranjang pesanan untuk dikirim otomatis ke WhatsApp resmi D'Cika.
+            Pilih wilayah harga dan ukuran kue untuk melihat harga langsung dalam Rupiah, lalu masukkan ke keranjang untuk dikirim otomatis ke WhatsApp resmi D'Cika.
           </p>
+        </div>
+
+        <!-- Regional Price Switcher (Jabodetabek vs Sulawesi) -->
+        <div class="price-region-bar">
+          <div class="price-region-switch" id="priceRegionSwitch" role="tablist" aria-label="Pilih daftar harga wilayah">
+            <button type="button" class="price-region-btn is-active" data-price-region="jabodetabek" role="tab" aria-selected="true">Harga Jabodetabek</button>
+            <button type="button" class="price-region-btn" data-price-region="sulawesi" role="tab" aria-selected="false">Harga Makassar &amp; Kendari</button>
+          </div>
+          <span class="price-region-note" id="priceRegionNote">Menampilkan katalog Price List 2026 Jakarta, Bogor, Bekasi &amp; Depok.</span>
         </div>
 
         <div class="catalog-controls">
@@ -163,6 +192,7 @@
         <div class="catalog-grid" id="catalogGrid">
           <!-- Populated by app.js -->
         </div>
+        <div class="catalog-more-wrap" id="catalogMoreWrap"></div>
       </div>
     </section>
 
@@ -174,6 +204,26 @@
           <p class="section-desc">
             Dari Photo Cake ulang tahun anak, 2-Tier Celebration Cake, hingga 3D Fondant Modeling dan Party Size 40×60 cm untuk acara kantor maupun keluarga besar.
           </p>
+        </div>
+
+        <!-- Compact Cake Size & Portion Guide -->
+        <div class="portion-guide" aria-label="Panduan ukuran dan porsi kue">
+          <div class="portion-card">
+            <span class="portion-size">16 cm</span>
+            <span class="portion-serves">6 – 8 porsi · Ulang tahun intim</span>
+          </div>
+          <div class="portion-card">
+            <span class="portion-size">20 cm / 20×20</span>
+            <span class="portion-serves">10 – 14 porsi · Keluarga &amp; sahabat</span>
+          </div>
+          <div class="portion-card">
+            <span class="portion-size">30×40 / 40 Round</span>
+            <span class="portion-serves">25 – 35 porsi · Acara kantor / syukuran</span>
+          </div>
+          <div class="portion-card">
+            <span class="portion-size">40×60 cm</span>
+            <span class="portion-serves">50 – 70 porsi · Pesta besar &amp; korporat</span>
+          </div>
         </div>
 
         <div class="studio-layout">
@@ -346,6 +396,58 @@
 
         <div class="outlet-grid" id="outletGrid">
           <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials & Compact FAQ Section -->
+    <section class="section section-linen" id="faq">
+      <div class="container faq-testi-grid">
+        <div class="testi-col">
+          <h2 class="section-title">Kata Pelanggan D'Cika</h2>
+          <p class="section-desc" style="margin-top: 10px; margin-bottom: 24px;">
+            Dipercaya ratusan ribu keluarga di Jabodetabek, Makassar, dan Kendari untuk perayaan ulang tahun dan oleh-oleh harian.
+          </p>
+          <div class="testi-list">
+            <blockquote class="testi-card">
+              <p>"Cream Cheese Blueberry-nya lembut banget dan manisnya pas, nggak bikin eneg. Selalu jadi kue wajib tiap ulang tahun keluarga di Bekasi."</p>
+              <footer><strong>Rina P.</strong> · Pelanggan D'Cika Bulak Kapal</footer>
+            </blockquote>
+            <blockquote class="testi-card">
+              <p>"Pesan Blackforest Photo Cake untuk acara kantor, hasilnya rapi banget dan sampai tepat waktu. Harga sangat ramah dibanding bakery lain."</p>
+              <footer><strong>Dimas A.</strong> · Pelanggan D'Cika Cempaka Putih</footer>
+            </blockquote>
+            <blockquote class="testi-card">
+              <p>"London Cake &amp; Cocoa Melt barunya juara! Cokelatnya berasa premium, anak-anak di rumah langsung habis dalam sekali duduk."</p>
+              <footer><strong>Siti N.</strong> · Pelanggan D'Cika Depok</footer>
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="faq-col">
+          <h2 class="section-title">Pertanyaan Umum</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Apakah semua produk D'Cika bersertifikat Halal &amp; tanpa pengawet?</summary>
+              <p>Ya, seluruh roti, cake, dan kue kering D'Cika resmi bersertifikat Halal LP-POM MUI / Halal Indonesia, berizin Dinas Kesehatan, dan dipanggang segar setiap hari tanpa bahan pengawet.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Berapa lama waktu pemesanan untuk kue ulang tahun &amp; custom cake?</summary>
+              <p>Untuk cake reguler (16 cm &amp; 20 cm) tersedia ready stock setiap hari di outlet terdekat. Untuk Photo Cake, 2-Tier, 3D Fondant Modeling, dan Party Size 30×40 hingga 40×60 cm disarankan Pre-Order H-2 melalui WhatsApp resmi.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Apakah sudah termasuk lilin, pisau kue, dan tulisan ucapan?</summary>
+              <p>Ya, pemesanan whole cake sudah dilengkapi tulisan ucapan sesuai permintaan. Cukup tuliskan ucapanmu di kolom catatan keranjang sebelum mengirim pesanan ke WhatsApp.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Bagaimana cara penyimpanan agar kue tetap lembut?</summary>
+              <p>Karena dibuat tanpa pengawet, simpan cake di chiller kulkas (2–5°C) dalam wadah tertutup dan sebaiknya dinikmati maksimal dalam 2–3 hari untuk rasa terbaik.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Apakah bisa pesan antar instan hari ini?</summary>
+              <p>Bisa! Kamu dapat memesan langsung melalui GoFood, GrabFood, ShopeeFood dari outlet terdekat, atau chat WhatsApp resmi +62 819-5320-8989 untuk pengiriman kurir instan.</p>
+            </details>
+          </div>
         </div>
       </div>
     </section>

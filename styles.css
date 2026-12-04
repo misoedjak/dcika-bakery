@@ -1133,6 +1133,16 @@ img {
   border-radius: var(--radius-md);
 }
 
+.catalog-more-wrap {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.catalog-more-wrap:empty {
+  display: none;
+}
+
 /* ==========================================================================
    Custom Cake & Celebration Studio (Clean Warm Champagne)
    ========================================================================== */
@@ -1783,14 +1793,224 @@ img {
 }
 
 /* ==========================================================================
+   Promo Strip, Regional Price Switcher, Portion Guide, Testimonials & FAQ
+   ========================================================================== */
+.promo-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 13px 18px;
+  margin-bottom: 32px;
+  border-radius: var(--radius-md);
+  background: var(--brand-persimmon-tint);
+  border: 1px solid rgba(232, 85, 26, 0.2);
+  font-size: 0.86rem;
+}
+
+.promo-strip-items {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  color: var(--ink-primary);
+}
+
+.promo-tag {
+  background: var(--brand-persimmon);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.02em;
+}
+
+.promo-sep {
+  color: var(--ink-muted);
+}
+
+.promo-link {
+  font-weight: 700;
+  color: var(--brand-persimmon-hover);
+  white-space: nowrap;
+}
+
+.promo-link:hover {
+  text-decoration: underline;
+}
+
+.price-region-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.price-region-switch {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-linen);
+  border: 1px solid var(--border-subtle);
+  gap: 4px;
+}
+
+.price-region-btn {
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  transition: all 0.2s ease;
+}
+
+.price-region-btn.is-active {
+  background: #FFFFFF;
+  color: var(--ink-primary);
+  box-shadow: 0 2px 8px rgba(34, 22, 17, 0.09);
+}
+
+.price-region-note {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.portion-guide {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.portion-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.portion-size {
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: var(--brand-persimmon-hover);
+}
+
+.portion-serves {
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+.faq-testi-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+}
+
+.testi-col,
+.faq-col {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.testi-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 100%;
+}
+
+.testi-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.testi-card p {
+  font-size: 0.92rem;
+  color: var(--ink-primary);
+  line-height: 1.58;
+}
+
+.testi-card footer {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.faq-list {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faq-item {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 15px 18px;
+}
+
+.faq-item summary {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--ink-primary);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--brand-persimmon);
+  flex-shrink: 0;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item p {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1080px) {
   .hero-grid,
   .studio-layout,
   .story-grid,
-  .community-layout {
+  .community-layout,
+  .faq-testi-grid {
     grid-template-columns: 1fr;
+  }
+
+  .portion-guide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .catalog-grid,
@@ -1807,32 +2027,32 @@ img {
 @media (max-width: 760px) {
   html, body {
     overflow-x: clip;
+    font-size: 14.5px;
+  }
+
+  .container {
+    padding-inline: 16px;
+  }
+
+  .site-header {
+    height: 60px;
+  }
+
+  .brand-logo-img {
+    height: 36px;
   }
 
   .header-inner {
-    gap: 10px;
-  }
-
-  .brand-name {
-    font-size: 1.05rem;
-  }
-
-  .brand-sub {
-    font-size: 0.65rem;
+    gap: 8px;
   }
 
   .cart-trigger {
-    padding: 8px 12px;
-    gap: 6px;
-    font-size: 0.82rem;
+    width: 38px;
+    height: 38px;
   }
 
   .btn-nav-cta {
     display: none;
-  }
-
-  .video-hero {
-    min-height: 520px;
   }
 
   .main-nav {
@@ -1841,48 +2061,449 @@ img {
 
   .mobile-menu-btn {
     display: inline-flex;
+    width: 38px;
+    height: 38px;
   }
 
-  .stage-switcher {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .mobile-nav-sheet {
+    top: 60px;
   }
 
-  .stage-caption-bar {
-    position: static;
-    border-radius: 0;
-    flex-direction: column;
-    align-items: flex-start;
+  /* Compact Cinematic Video Hero */
+  .video-hero {
+    min-height: 400px;
+    max-height: 470px;
   }
 
-  .stage-frame {
-    aspect-ratio: auto;
+  .video-hero-content {
+    padding-block: 36px 64px;
+    gap: 12px;
   }
 
-  .stage-frame .stage-image {
-    aspect-ratio: 4 / 3;
+  .video-hero-title {
+    font-size: 1.95rem;
+    line-height: 1.1;
   }
 
-  .proof-band-grid,
-  .catalog-grid,
-  .outlet-grid,
-  .channel-grid,
-  .footer-grid {
-    grid-template-columns: 1fr;
+  .video-hero-lead {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    max-width: 36ch;
   }
 
-  .tier-row {
-    flex-direction: column;
-    align-items: flex-start;
+  .btn-hero-cta {
+    height: 42px;
+    padding: 0 8px 0 20px;
+    font-size: 0.88rem;
+    gap: 10px;
+  }
+
+  .btn-arrow-dot-lg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .video-controls-bar {
+    left: 16px;
+    bottom: 14px;
     gap: 8px;
   }
 
-  .option-grid {
-    grid-template-columns: 1fr;
+  .video-ctrl-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .video-ctrl-caption {
+    font-size: 0.74rem;
+  }
+
+  /* Compact 2x2 Proof Band */
+  .proof-band {
+    padding-block: 14px;
+  }
+
+  .proof-band-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
+  }
+
+  .proof-band-item {
+    font-size: 0.76rem;
+    gap: 7px;
+    line-height: 1.3;
+  }
+
+  .proof-band-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  /* Tighter Section Rhythm */
+  .section {
+    padding-block: 40px;
+  }
+
+  .section-head {
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-size: 1.55rem;
+    line-height: 1.12;
+  }
+
+  .section-desc {
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+
+  /* Single-row Swipeable Category Pills & Region Tabs */
+  .catalog-controls {
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+  }
+
+  .filter-pills,
+  .region-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    width: 100%;
+  }
+
+  .filter-pills::-webkit-scrollbar,
+  .region-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-pill,
+  .region-tab {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    font-size: 0.8rem;
+  }
+
+  .region-tabs {
+    margin-bottom: 16px;
   }
 
   .catalog-search {
     min-width: 0;
     flex: 1 1 100%;
+  }
+
+  .catalog-search input {
+    padding: 9px 14px 9px 38px;
+    font-size: 0.85rem;
+  }
+
+  .promo-strip {
+    padding: 10px 12px;
+    margin-bottom: 18px;
+    font-size: 0.78rem;
+    gap: 8px;
+  }
+
+  .price-region-bar {
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .price-region-btn {
+    padding: 6px 12px;
+    font-size: 0.76rem;
+  }
+
+  .price-region-note {
+    font-size: 0.74rem;
+  }
+
+  .portion-guide {
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .portion-card {
+    padding: 10px 12px;
+  }
+
+  .portion-size {
+    font-size: 0.84rem;
+  }
+
+  .portion-serves {
+    font-size: 0.72rem;
+  }
+
+  .testi-list {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    padding-bottom: 6px;
+  }
+
+  .testi-card {
+    flex: 0 0 265px;
+    scroll-snap-align: start;
+    padding: 14px;
+  }
+
+  .testi-card p {
+    font-size: 0.82rem;
+  }
+
+  .faq-item {
+    padding: 12px 14px;
+  }
+
+  .faq-item summary {
+    font-size: 0.84rem;
+  }
+
+  .faq-item p {
+    font-size: 0.8rem;
+  }
+
+  /* 2-Column App-Style Compact Product Catalog */
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .product-card {
+    border-radius: 12px;
+  }
+
+  .product-badge {
+    top: 8px;
+    left: 8px;
+    padding: 3px 8px;
+    font-size: 0.64rem;
+  }
+
+  .product-body {
+    padding: 11px;
+    gap: 8px;
+  }
+
+  .product-title {
+    font-size: 0.92rem;
+    line-height: 1.25;
+  }
+
+  .product-desc {
+    font-size: 0.74rem;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .variant-group {
+    gap: 4px;
+  }
+
+  .variant-chip {
+    padding: 3px 6px;
+    font-size: 0.66rem;
+    border-radius: 6px;
+  }
+
+  .product-footer {
+    padding-top: 10px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .product-price-label {
+    font-size: 0.66rem;
+  }
+
+  .product-price {
+    font-size: 0.88rem;
+  }
+
+  .product-footer .btn-sm {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 0.76rem;
+  }
+
+  /* Compact Custom Cake Studio */
+  .studio-layout {
+    gap: 24px;
+  }
+
+  .tier-row {
+    padding-block: 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .tier-name {
+    font-size: 1rem;
+  }
+
+  .tier-detail {
+    font-size: 0.8rem;
+  }
+
+  .tier-price {
+    font-size: 0.84rem;
+  }
+
+  .estimator-panel {
+    padding: 18px;
+    gap: 14px;
+    border-radius: 16px;
+  }
+
+  .estimator-title {
+    font-size: 1.15rem;
+  }
+
+  .option-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .studio-option {
+    padding: 9px 10px;
+    font-size: 0.76rem;
+  }
+
+  .estimate-range {
+    font-size: 1.05rem;
+  }
+
+  /* Compact Brand Story */
+  .story-grid {
+    gap: 24px;
+  }
+
+  .story-media {
+    aspect-ratio: 16 / 10;
+    border-radius: 14px;
+  }
+
+  .story-content {
+    gap: 12px;
+  }
+
+  .story-body {
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .pillars-list {
+    gap: 12px;
+    padding-top: 16px;
+  }
+
+  .pillar-title {
+    font-size: 0.92rem;
+  }
+
+  .pillar-desc {
+    font-size: 0.8rem;
+  }
+
+  /* Compact 2-Column Omnichannel Grid */
+  .community-layout {
+    gap: 24px;
+  }
+
+  .channel-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .channel-link {
+    padding: 12px 13px;
+    font-size: 0.86rem;
+    border-radius: 12px;
+  }
+
+  .channel-sub {
+    font-size: 0.7rem;
+    line-height: 1.3;
+  }
+
+  /* Horizontal Swipeable Outlet Cards (saves massive vertical scroll!) */
+  .outlet-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 12px;
+    padding-bottom: 8px;
+  }
+
+  .outlet-card {
+    flex: 0 0 270px;
+    scroll-snap-align: start;
+    padding: 16px;
+    gap: 6px;
+    border-radius: 12px;
+  }
+
+  .outlet-name {
+    font-size: 0.96rem;
+  }
+
+  .outlet-address {
+    font-size: 0.8rem;
+  }
+
+  /* Compact 2-Column Footer */
+  .site-footer {
+    padding-top: 40px;
+    padding-bottom: 24px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+    padding-bottom: 28px;
+  }
+
+  .footer-grid > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .brand-logo-footer {
+    height: 44px;
+  }
+
+  .footer-brand-desc {
+    font-size: 0.82rem;
+    margin-top: 10px;
+  }
+
+  .footer-heading {
+    font-size: 0.88rem;
+    margin-bottom: 10px;
+  }
+
+  .footer-links {
+    gap: 7px;
+    font-size: 0.8rem;
+  }
+
+  .footer-bottom {
+    padding-top: 16px;
+    font-size: 0.76rem;
+    gap: 8px;
   }
 }
 

@@ -50,6 +50,8 @@
     activeCategory: "all",
     searchQuery: "",
     activeRegion: "all",
+    priceRegion: "jabodetabek",
+    showAllMobile: false,
     selectedVariants: {},
     cart: [],
     studioStyle: {
@@ -65,9 +67,12 @@
     state.selectedVariants[p.id] = 0;
   });
 
-  // Currency formatter
+  // Currency formatter & Regional Price Adjustment
   const formatIDR = (amount) =>
     "Rp " + Number(amount).toLocaleString("id-ID");
+
+  const getRegionalPrice = (basePrice) =>
+    state.priceRegion === "sulawesi" ? basePrice + 10000 : basePrice;
 
   // Toast helper
   let toastTimer = null;
@@ -174,11 +179,39 @@
       renderCatalog();
     });
 
+    // Regional price switcher (Jabodetabek vs Makassar & Kendari)
+    const priceSwitch = document.getElementById("priceRegionSwitch");
+    const priceNote = document.getElementById("priceRegionNote");
+    if (priceSwitch) {
+      priceSwitch.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-price-region]");
+        if (!btn) return;
+        state.priceRegion = btn.dataset.priceRegion;
+        priceSwitch.querySelectorAll("[data-price-region]").forEach((el) => {
+          const active = el.dataset.priceRegion === state.priceRegion;
+          el.classList.toggle("is-active", active);
+          el.setAttribute("aria-selected", String(active));
+        });
+        if (priceNote) {
+          priceNote.textContent =
+            state.priceRegion === "sulawesi"
+              ? "Menampilkan estimasi Price List 2026 Makassar & Kendari (+Rp 10.000/item)."
+              : "Menampilkan katalog Price List 2026 Jakarta, Bogor, Bekasi & Depok.";
+        }
+        const areaSel = document.getElementById("orderBranchArea");
+        if (areaSel) {
+          areaSel.value = state.priceRegion === "sulawesi" ? "Makassar & Kendari" : "Bekasi";
+        }
+        renderCatalog();
+      });
+    }
+
     renderCatalog();
   }
 
   function renderCatalog() {
     const grid = document.getElementById("catalogGrid");
+    const moreWrap = document.getElementById("catalogMoreWrap");
     const filtered = data.products.filter((p) => {
       const matchesCat =
         state.activeCategory === "all" || p.category === state.activeCategory;
@@ -190,6 +223,7 @@
     });
 
     if (filtered.length === 0) {
+      if (moreWrap) moreWrap.innerHTML = "";
       grid.innerHTML = `
         <div class="catalog-empty">
           <p style="font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; margin-bottom: 6px;">Menu tidak ditemukan</p>
@@ -199,7 +233,16 @@
       return;
     }
 
-    grid.innerHTML = filtered
+    const isMobileCompact =
+      window.innerWidth <= 760 &&
+      state.activeCategory === "all" &&
+      !state.searchQuery &&
+      filtered.length > 6;
+
+    const visibleItems =
+      isMobileCompact && !state.showAllMobile ? filtered.slice(0, 6) : filtered;
+
+    grid.innerHTML = visibleItems
       .map((product) => {
         const selectedIdx = state.selectedVariants[product.id] || 0;
         const activeVariant = product.variants[selectedIdx];
@@ -235,7 +278,7 @@
               <div class="product-footer">
                 <div class="product-price-wrap">
                   <span class="product-price-label">Ukuran ${activeVariant.label}</span>
-                  <span class="product-price">${formatIDR(activeVariant.price)}</span>
+                  <span class="product-price">${formatIDR(getRegionalPrice(activeVariant.price))}</span>
                 </div>
                 <button type="button" class="btn btn-dark btn-sm" data-add-cart="${product.id}">
                   + Keranjang
@@ -264,7 +307,33 @@
         });
       }
     });
+
+    // Mobile "Lihat Semua Menu" toggle button
+    if (moreWrap) {
+      if (isMobileCompact) {
+        moreWrap.innerHTML = `
+          <button type="button" class="btn btn-outline btn-sm" id="toggleAllCatalogBtn">
+            ${state.showAllMobile ? "Tampilkan Lebih Ringkas" : `Lihat Semua Menu (${filtered.length})`}
+          </button>
+        `;
+        const toggleBtn = document.getElementById("toggleAllCatalogBtn");
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", () => {
+            state.showAllMobile = !state.showAllMobile;
+            renderCatalog();
+          });
+        }
+      } else {
+        moreWrap.innerHTML = "";
+      }
+    }
   }
+
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(renderCatalog, 150);
+  });
 
   /* ------------------------------------------------------------------------
      3. Custom Cake Estimator
@@ -383,7 +452,9 @@
     const product = data.products.find((p) => p.id === productId);
     if (!product) return;
     const variant = product.variants[variantIdx] || product.variants[0];
-    const key = `${product.id}__${variant.label}`;
+    const effectivePrice = getRegionalPrice(variant.price);
+    const regionTag = state.priceRegion === "sulawesi" ? "Sulawesi" : "Jabodetabek";
+    const key = `${product.id}__${variant.label}__${regionTag}`;
 
     const existing = state.cart.find((item) => item.key === key);
     if (existing) {
@@ -392,8 +463,8 @@
       state.cart.push({
         key,
         name: product.name,
-        variantLabel: variant.label,
-        price: variant.price,
+        variantLabel: `${variant.label} · ${regionTag}`,
+        price: effectivePrice,
         image: product.image,
         qty: 1
       });
