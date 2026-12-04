@@ -883,6 +883,15 @@ img {
   flex-shrink: 0;
 }
 
+.proof-dup {
+  display: none;
+}
+
+@keyframes proofGlide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
 /* ==========================================================================
    Section Rhythm & Headings
    ========================================================================== */
@@ -2328,22 +2337,33 @@ img {
     font-size: 0.74rem;
   }
 
-  /* Ultra-slim 1-row Proof Strip on Mobile */
+  /* Ultra-slim Auto-Gliding 1-row Proof Strip on Mobile */
   .proof-band {
     padding-block: 10px;
+    overflow: hidden;
+  }
+
+  .proof-band-outer {
+    padding-inline: 0;
+    overflow: hidden;
   }
 
   .proof-band-grid {
     display: flex;
     flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    gap: 16px;
+    width: max-content;
+    gap: 24px;
+    padding-inline: 12px;
+    animation: proofGlide 22s linear infinite;
   }
 
-  .proof-band-grid::-webkit-scrollbar {
-    display: none;
+  .proof-band:hover .proof-band-grid,
+  .proof-band:active .proof-band-grid {
+    animation-play-state: paused;
+  }
+
+  .proof-dup {
+    display: flex;
   }
 
   .proof-band-item {

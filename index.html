@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <link rel="stylesheet" href="styles.css?v=202608">
+  <link rel="stylesheet" href="styles.css?v=202609">
 </head>
 <body>
 
@@ -140,13 +140,19 @@
       </div>
     </section>
 
-    <!-- Trust & Proof Architectural Band -->
+    <!-- Trust & Proof Architectural Band (Static 4-col on desktop, smooth auto-glide on mobile) -->
     <div class="proof-band">
-      <div class="container proof-band-grid">
-        <div class="proof-band-item"><span class="proof-band-dot" aria-hidden="true"></span><span data-i18n="proof.halal">Halal Indonesia &amp; LP-POM MUI</span></div>
-        <div class="proof-band-item"><span class="proof-band-dot" aria-hidden="true"></span><span data-i18n="proof.fresh">Fresh Dipanggang Tanpa Pengawet</span></div>
-        <div class="proof-band-item"><span class="proof-band-dot" aria-hidden="true"></span><span data-i18n="proof.outlets">30+ Outlet Jabodetabek &amp; Sulawesi</span></div>
-        <div class="proof-band-item"><span class="proof-band-dot" aria-hidden="true"></span><span data-i18n="proof.delivery">GoFood · GrabFood · ShopeeFood</span></div>
+      <div class="container proof-band-outer">
+        <div class="proof-band-grid">
+          <div class="proof-band-item"><span class="proof-band-dot" aria-hidden="true"></span><span data-i18n="proof.halal">Halal Indonesia &amp; LP-POM MUI</span></div>
+          <div class="proof-band-item"><span class="proof-band-dot" aria-hidden="true"></span><span data-i18n="proof.fresh">Fresh Dipanggang Tanpa Pengawet</span></div>
+          <div class="proof-band-item"><span class="proof-band-dot" aria-hidden="true"></span><span data-i18n="proof.outlets">30+ Outlet Jabodetabek &amp; Sulawesi</span></div>
+          <div class="proof-band-item"><span class="proof-band-dot" aria-hidden="true"></span><span data-i18n="proof.delivery">GoFood · GrabFood · ShopeeFood</span></div>
+          <div class="proof-band-item proof-dup" aria-hidden="true"><span class="proof-band-dot"></span><span data-i18n="proof.halal">Halal Indonesia &amp; LP-POM MUI</span></div>
+          <div class="proof-band-item proof-dup" aria-hidden="true"><span class="proof-band-dot"></span><span data-i18n="proof.fresh">Fresh Dipanggang Tanpa Pengawet</span></div>
+          <div class="proof-band-item proof-dup" aria-hidden="true"><span class="proof-band-dot"></span><span data-i18n="proof.outlets">30+ Outlet Jabodetabek &amp; Sulawesi</span></div>
+          <div class="proof-band-item proof-dup" aria-hidden="true"><span class="proof-band-dot"></span><span data-i18n="proof.delivery">GoFood · GrabFood · ShopeeFood</span></div>
+        </div>
       </div>
     </div>
 
