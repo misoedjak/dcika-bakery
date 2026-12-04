@@ -1793,6 +1793,171 @@ img {
 }
 
 /* ==========================================================================
+   Interactive Animated Outlet Map (Leaflet + Pulsing D'Cika Orange Pins)
+   ========================================================================== */
+.outlet-map-shell {
+  position: relative;
+  margin-bottom: 24px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-soft);
+  background: #F4F1EE;
+}
+
+.outlet-map {
+  width: 100%;
+  height: 410px;
+  z-index: 1;
+}
+
+.outlet-map .leaflet-tile-pane {
+  filter: saturate(0.7) contrast(0.96) brightness(1.03);
+}
+
+.map-floating-hint {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 400;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 7px 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 6px 18px rgba(34, 22, 17, 0.12);
+  pointer-events: none;
+}
+
+.map-pulse-legend {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--brand-persimmon);
+  box-shadow: 0 0 0 4px rgba(232, 85, 26, 0.24);
+}
+
+/* Custom Animated Pulsing Pin */
+.dcika-pin-wrap {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+}
+
+.dcika-pin-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(232, 85, 26, 0.38);
+  animation: dcikaPinPulse 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.dcika-pin-core {
+  position: relative;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--brand-persimmon);
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 3px 10px rgba(34, 22, 17, 0.32);
+  transition: transform 0.2s ease;
+}
+
+.dcika-pin-wrap:hover .dcika-pin-core {
+  transform: scale(1.25);
+  background: #221611;
+}
+
+@keyframes dcikaPinPulse {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+/* Sleek Custom Leaflet Popup */
+.leaflet-popup-content-wrapper {
+  border-radius: 14px !important;
+  box-shadow: 0 14px 34px rgba(34, 22, 17, 0.18) !important;
+  padding: 2px !important;
+  font-family: var(--font-body) !important;
+}
+
+.dcika-map-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 200px;
+}
+
+.dcika-map-popup-area {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--brand-persimmon);
+}
+
+.dcika-map-popup-name {
+  font-weight: 800;
+  font-size: 0.94rem;
+  color: var(--ink-primary);
+  line-height: 1.25;
+}
+
+.dcika-map-popup-addr {
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  line-height: 1.45;
+}
+
+.dcika-map-popup-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.76rem;
+}
+
+.dcika-map-popup-link {
+  font-weight: 700;
+  color: var(--brand-persimmon) !important;
+}
+
+.outlet-card {
+  cursor: pointer;
+}
+
+/* Portion Disclosure (open transparently on desktop, collapsible on mobile) */
+.portion-disclosure {
+  margin-bottom: 32px;
+}
+
+.portion-summary {
+  display: none;
+}
+
+/* ==========================================================================
    Promo Strip, Regional Price Switcher, Portion Guide, Testimonials & FAQ
    ========================================================================== */
 .promo-strip {
@@ -2336,6 +2501,60 @@ img {
     width: 100%;
     padding: 8px 10px;
     font-size: 0.76rem;
+  }
+
+  /* Simplify Custom Cake Studio on Mobile (hide duplicate static list & collapse portion guide) */
+  .studio-tiers {
+    display: none;
+  }
+
+  .portion-disclosure {
+    margin-bottom: 16px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 11px 14px;
+  }
+
+  .portion-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 0.84rem;
+    color: var(--ink-primary);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .portion-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .portion-summary::after {
+    content: "+";
+    font-size: 1.1rem;
+    color: var(--brand-persimmon);
+  }
+
+  .portion-disclosure[open] .portion-summary::after {
+    content: "−";
+  }
+
+  .portion-disclosure .portion-guide {
+    margin-top: 12px;
+    margin-bottom: 0;
+  }
+
+  .outlet-map {
+    height: 300px;
+  }
+
+  .map-floating-hint {
+    left: 10px;
+    bottom: 10px;
+    font-size: 0.7rem;
+    padding: 5px 10px;
   }
 
   /* Compact Custom Cake Studio */

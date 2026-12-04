@@ -15,7 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=202604">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="styles.css?v=202606">
 </head>
 <body>
 
@@ -206,25 +207,28 @@
           </p>
         </div>
 
-        <!-- Compact Cake Size & Portion Guide -->
-        <div class="portion-guide" aria-label="Panduan ukuran dan porsi kue">
-          <div class="portion-card">
-            <span class="portion-size">16 cm</span>
-            <span class="portion-serves">6 – 8 porsi · Ulang tahun intim</span>
+        <!-- Compact Cake Size & Portion Guide (collapsible on mobile, open grid on desktop) -->
+        <details class="portion-disclosure" open>
+          <summary class="portion-summary">Panduan Ukuran &amp; Porsi Kue</summary>
+          <div class="portion-guide" aria-label="Panduan ukuran dan porsi kue">
+            <div class="portion-card">
+              <span class="portion-size">16 cm</span>
+              <span class="portion-serves">6 – 8 porsi · Ulang tahun intim</span>
+            </div>
+            <div class="portion-card">
+              <span class="portion-size">20 cm / 20×20</span>
+              <span class="portion-serves">10 – 14 porsi · Keluarga &amp; sahabat</span>
+            </div>
+            <div class="portion-card">
+              <span class="portion-size">30×40 / 40 Round</span>
+              <span class="portion-serves">25 – 35 porsi · Acara kantor / syukuran</span>
+            </div>
+            <div class="portion-card">
+              <span class="portion-size">40×60 cm</span>
+              <span class="portion-serves">50 – 70 porsi · Pesta besar &amp; korporat</span>
+            </div>
           </div>
-          <div class="portion-card">
-            <span class="portion-size">20 cm / 20×20</span>
-            <span class="portion-serves">10 – 14 porsi · Keluarga &amp; sahabat</span>
-          </div>
-          <div class="portion-card">
-            <span class="portion-size">30×40 / 40 Round</span>
-            <span class="portion-serves">25 – 35 porsi · Acara kantor / syukuran</span>
-          </div>
-          <div class="portion-card">
-            <span class="portion-size">40×60 cm</span>
-            <span class="portion-serves">50 – 70 porsi · Pesta besar &amp; korporat</span>
-          </div>
-        </div>
+        </details>
 
         <div class="studio-layout">
           <div class="studio-tiers">
@@ -394,6 +398,15 @@
           <button type="button" class="region-tab" data-region="sulawesi">Makassar &amp; Kendari (6)</button>
         </div>
 
+        <!-- Interactive Animated Outlet Map -->
+        <div class="outlet-map-shell">
+          <div id="outletMap" class="outlet-map" role="region" aria-label="Peta interaktif 34 cabang D'Cika Cakes & Bakery"></div>
+          <div class="map-floating-hint" aria-hidden="true">
+            <span class="map-pulse-legend"></span>
+            <span>Klik titik oranye untuk detail cabang &amp; arah Maps</span>
+          </div>
+        </div>
+
         <div class="outlet-grid" id="outletGrid">
           <!-- Populated by app.js -->
         </div>
@@ -548,7 +561,8 @@
   <!-- Toast Feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=202604"></script>
-  <script src="app.js?v=202604"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="data.js?v=202606"></script>
+  <script src="app.js?v=202606"></script>
 </body>
 </html>

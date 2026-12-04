@@ -403,7 +403,81 @@
       .join("");
   }
 
+  let outletMap = null;
+  let outletMarkerLayer = null;
+  let outletMarkerByName = {};
+
+  function initOutletMap() {
+    const mapEl = document.getElementById("outletMap");
+    if (!mapEl || typeof window.L === "undefined") return;
+
+    outletMap = window.L.map(mapEl, {
+      scrollWheelZoom: false,
+      zoomControl: true
+    }).setView([-6.26, 106.92], 11);
+
+    window.L.tileLayer(
+      "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+      {
+        attribution: "&copy; OpenStreetMap contributors",
+        maxZoom: 18
+      }
+    ).addTo(outletMap);
+
+    outletMarkerLayer = window.L.layerGroup().addTo(outletMap);
+  }
+
+  function updateOutletMap(items) {
+    if (!outletMap || !outletMarkerLayer || typeof window.L === "undefined") return;
+    outletMarkerLayer.clearLayers();
+    outletMarkerByName = {};
+
+    const coords = [];
+    items.forEach((o) => {
+      if (typeof o.lat !== "number" || typeof o.lng !== "number") return;
+      coords.push([o.lat, o.lng]);
+
+      const icon = window.L.divIcon({
+        className: "dcika-pin-icon",
+        html: `<div class="dcika-pin-wrap"><span class="dcika-pin-pulse"></span><span class="dcika-pin-core"></span></div>`,
+        iconSize: [24, 24],
+        iconAnchor: [12, 12],
+        popupAnchor: [0, -12]
+      });
+
+      const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.name)}`;
+      const popupHtml = `
+        <div class="dcika-map-popup">
+          <span class="dcika-map-popup-area">${o.area}</span>
+          <div class="dcika-map-popup-name">${o.name}</div>
+          <div class="dcika-map-popup-addr">${o.address}</div>
+          <div class="dcika-map-popup-foot">
+            <span>${o.hours}</span>
+            <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="dcika-map-popup-link">Buka Maps ↗</a>
+          </div>
+        </div>
+      `;
+
+      const marker = window.L.marker([o.lat, o.lng], { icon })
+        .bindPopup(popupHtml)
+        .addTo(outletMarkerLayer);
+
+      outletMarkerByName[o.name] = { marker, lat: o.lat, lng: o.lng };
+    });
+
+    if (coords.length > 0) {
+      if (state.activeRegion === "all") {
+        // Default smooth focus on Jabodetabek (dense cluster) so pins look super inviting
+        outletMap.flyTo([-6.265, 106.925], 11, { duration: 0.9 });
+      } else {
+        const bounds = window.L.latLngBounds(coords);
+        outletMap.flyToBounds(bounds, { padding: [44, 44], maxZoom: 13, duration: 0.9 });
+      }
+    }
+  }
+
   function initOutlets() {
+    initOutletMap();
     const tabs = document.getElementById("regionTabs");
     tabs.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-region]");
@@ -426,6 +500,8 @@
         ? data.outlets
         : data.outlets.filter((o) => o.region === state.activeRegion);
 
+    updateOutletMap(items);
+
     const INITIAL_LIMIT = 6;
     const hasMore = items.length > INITIAL_LIMIT;
     const visibleItems =
@@ -434,7 +510,7 @@
     grid.innerHTML = visibleItems
       .map(
         (o) => `
-        <article class="outlet-card">
+        <article class="outlet-card" data-outlet-name="${o.name.replace(/"/g, "&quot;")}">
           <span class="outlet-area">${o.area}</span>
           <h3 class="outlet-name">${o.name}</h3>
           <p class="outlet-address">${o.address}</p>
@@ -451,6 +527,19 @@
       `
       )
       .join("");
+
+    // Clicking an outlet card smoothly flies the map to that pin and opens its popup
+    grid.querySelectorAll(".outlet-card").forEach((card) => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("a")) return;
+        const entry = outletMarkerByName[card.dataset.outletName];
+        if (entry && outletMap) {
+          outletMap.flyTo([entry.lat, entry.lng], 14, { duration: 0.8 });
+          entry.marker.openPopup();
+          document.getElementById("outletMap").scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+    });
 
     if (moreWrap) {
       if (hasMore) {
@@ -632,6 +721,12 @@
         mobileBtn.setAttribute("aria-expanded", "false");
       });
     });
+  }
+
+  // Collapse portion guide by default on mobile so Custom Cake stays super clean
+  const portionDisclosure = document.querySelector(".portion-disclosure");
+  if (portionDisclosure && window.innerWidth <= 760) {
+    portionDisclosure.removeAttribute("open");
   }
 
   // Boot
