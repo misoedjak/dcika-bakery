@@ -234,14 +234,13 @@
       return;
     }
 
-    const isMobileCompact =
-      window.innerWidth <= 760 &&
+    const isCompactCatalog =
       state.activeCategory === "all" &&
       !state.searchQuery &&
       filtered.length > 6;
 
     const visibleItems =
-      isMobileCompact && !state.showAllMobile ? filtered.slice(0, 6) : filtered;
+      isCompactCatalog && !state.showAllMobile ? filtered.slice(0, 6) : filtered;
 
     grid.innerHTML = visibleItems
       .map((product) => {
@@ -309,9 +308,9 @@
       }
     });
 
-    // Mobile "Lihat Semua Menu" toggle button
+    // "Lihat Semua Menu" toggle button (desktop & mobile)
     if (moreWrap) {
-      if (isMobileCompact) {
+      if (isCompactCatalog) {
         moreWrap.innerHTML = `
           <button type="button" class="btn btn-outline btn-sm" id="toggleAllCatalogBtn">
             ${state.showAllMobile ? i18n.t("catalog.showLess") : `${i18n.t("catalog.showAll")} (${filtered.length})`}
